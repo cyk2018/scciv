@@ -62,6 +62,13 @@ class SichuanUiContractTests(unittest.TestCase):
         text = source("web/js/ext/advisors/views/economy.js")
         self.assertIn("nation.industries?.[k]", text)
 
+    def test_the_grain_column_reaches_the_advisor_tables(self):
+        """counties.json carries the grain output under an opaque key; the tables need a readable one."""
+        text = source("web/js/ext/advisors/core/data.js")
+        self.assertIn('OPAQUE_COLUMN_ALIAS = { "粮食产量": "grain" }', text)
+        self.assertNotIn('String(f.key).includes("SECRET")', text)
+        self.assertIn("v[alias] = v[key]", text)
+
     def test_county_to_prefecture_links_accept_full_names_and_abbreviations(self):
         world = source("web/js/world.js")
         self.assertIn("s.abbr === key || s.name === key", world)

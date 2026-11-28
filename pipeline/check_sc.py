@@ -26,6 +26,9 @@ LENS_SCALES = {"linear", "log"}
 WONDER_KINDS = {"natural", "monument", "university", "landmark"}
 MILITARY_TIERS = {"major", "base", "site"}
 FIGURES = {"age": 10, "education": 10, "workforce": 12}
+MAX_GROWTH = 0.25  # the pipeline nulls |growth| above this (see pipeline/build/cities_sc.py)
+CITY_RANK_KEYS = ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")
+STATE_RANK_KEYS = ("food", "production", "gold", "science", "culture")
 
 
 class Report:
@@ -56,6 +59,61 @@ class Report:
 
 def is_number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def series_rate(series) -> float | None:
+    """first → last population change of a {year: population} series, or None when it cannot be computed."""
+    if not isinstance(series, dict) or len(series) < 2:
+        return None
+    years = sorted(int(year) for year in series)
+    first, last = series.get(str(years[0])), series.get(str(years[-1]))
+    if not first or not last:
+        return None
+    return last / first - 1
+
+
+def expected_growth(series) -> float | None:
+    """The rate the pipeline should publish for a population series: null above ±MAX_GROWTH."""
+    rate = series_rate(series)
+    if rate is None:
+        return None
+    return round(rate, 4) if abs(rate) <= MAX_GROWTH else None
+
+
+def city_value(row: dict, key: str):
+    """The ranked value of a city, or None when the city has none."""
+    if key == "gdp_per_capita":
+        return row["gdp"] / row["population"] if row.get("gdp") and row.get("population") else None
+    if key in ("population", "gdp", "growth"):
+        return row.get(key)
+    yields = row.get("yields") or {}
+    return yields.get(key)
+
+
+def state_value(row: dict, key: str):
+    """The ranked value of a prefecture, or None when it has none."""
+    yields = row.get("yields") or {}
+    return yields.get(key)
+
+
+def identifier(row: dict) -> str:
+    """The map identifier of a row: a county code for cities, a prefecture code for states."""
+    return str(row.get("id") if row.get("id") is not None else row.get("fips"))
+
+
+def check_ranks(report: Report, rows: list, label: str, keys: tuple[str, ...], value) -> None:
+    """Ranks are 1 = highest, and a tie keeps the order of the published list (the upstream rule:
+    the list is sorted by population, so ties read as "the bigger county is ranked first")."""
+    mismatched = []
+    for key in keys:
+        have = [row for row in rows if value(row, key) is not None]
+        ordered = sorted(have, key=lambda row: -value(row, key))  # stable: ties keep the list order
+        expected = {identifier(row): rank for rank, row in enumerate(ordered, 1)}
+        for row in rows:
+            published = (row.get("ranks") or {}).get(key)
+            if published != expected.get(identifier(row)):
+                mismatched.append(f"{row.get('name') or row.get('id')}:{key}")
+    report.expect(not mismatched, f"{label}: ranks are 1 = highest and ties keep the published order")
 
 
 def read_documents(report: Report, data_dir: Path) -> dict[str, object]:
@@ -153,6 +211,16 @@ def check_states(report: Report, states: object, world_context: dict[str, object
     totals = [row.get("energy", {}).get("total") for row in states if isinstance(row.get("energy"), dict)]
     report.expect(len(set(totals)) > 1 and any(value and value > 0 for value in totals),
                   "states.json: labelled energy capacity varies by prefecture")
+    bad_growth = [
+        row.get("name")
+        for row in states
+        if not isinstance(row, dict)
+        or row.get("growth_years") != [2020, 2024]
+        or not is_number(row.get("growth"))
+        or abs(row["growth"]) > MAX_GROWTH
+    ]
+    report.expect(not bad_growth, "states.json: every prefecture publishes a 2020–2024 growth rate within ±25%")
+    check_ranks(report, states, "states.json", STATE_RANK_KEYS, state_value)
 
 
 def check_cities(report: Report, cities: object, world_context: dict[str, object] | None) -> None:
@@ -164,11 +232,22 @@ def check_cities(report: Report, cities: object, world_context: dict[str, object
         return
     cell_count = world_context["cells"]
     bad_cells = [row.get("id") for row in cities if not isinstance(row, dict) or not isinstance(row.get("cell"), int) or not 0 <= row["cell"] < cell_count]
-    bad_growth = [row.get("id") for row in cities if not isinstance(row, dict) or row.get("growth_years") != [2020, 2024] or not is_number(row.get("growth"))]
+    bad_growth = []
+    for row in cities:
+        if not isinstance(row, dict):
+            bad_growth.append(None)
+            continue
+        rate = series_rate(row.get("pop_series"))
+        want = None if rate is None else (round(rate, 4) if abs(rate) <= MAX_GROWTH else None)
+        got = row.get("growth")
+        published = (want is None and got is None) or (want is not None and is_number(got) and abs(got - want) <= 1e-6)
+        if row.get("growth_years") != [2020, 2024] or not published:
+            bad_growth.append(row.get("id"))
     capitals = [row.get("id") for row in cities if isinstance(row, dict) and row.get("capital")]
     report.expect(not bad_cells, "cities.json: every county-level city points at a valid hex")
-    report.expect(not bad_growth, "cities.json: every city has a 2020–2024 growth rate")
+    report.expect(not bad_growth, "cities.json: every city publishes the 2020–2024 growth rate its series implies")
     report.expect(capitals == ["510105"], "cities.json: only 青羊区 carries the provincial-capital marker")
+    check_ranks(report, cities, "cities.json", CITY_RANK_KEYS, city_value)
 
 
 def check_counties(report: Report, counties: object, world_context: dict[str, object] | None) -> None:
@@ -198,8 +277,9 @@ def check_nation(report: Report, nation: object) -> None:
         return
     record = nation["nation"]
     report.expect(set(record.get("yields", {})) == YIELD_KEYS, "nation.json: has the five Civ yields")
-    report.expect(record.get("growth_years") == [2020, 2024] and is_number(record.get("growth")),
-                  "nation.json: has a 2020–2024 population growth rate")
+    growth = record.get("growth")
+    report.expect(record.get("growth_years") == [2020, 2024] and is_number(growth) and abs(growth) <= MAX_GROWTH,
+                  "nation.json: has a 2020–2024 population growth rate within ±25%")
     report.expect(is_number(record.get("urban_rate")) and 0 <= record["urban_rate"] <= 1,
                   "nation.json: has a valid province urbanisation rate")
 

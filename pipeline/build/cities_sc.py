@@ -21,6 +21,11 @@ YEAR = 2023
 # The provincial government sits in 青羊区 (510105); marking every Chengdu county as "capital" would put the
 # capitol landmark on 20 city tiles at once.
 CAPITAL_CODE = "510105"
+# A county that "grew" by more than a quarter between two published population
+# figures is a data artefact, not growth, so the rate is published as null.
+MAX_GROWTH = 0.25
+# Every ranked value in the city view: 1 = highest (for growth: 1 = fastest).
+RANK_KEYS = ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")
 
 
 def _research_counties():
@@ -155,28 +160,27 @@ def build() -> None:
         })
 
     # ranks and peers. Every rank is 1 = highest (for growth: 1 = fastest).
+    # The cities list is sorted by population and the sort below is stable, so a tie
+    # keeps population order -- the same rule the upstream pipeline uses.
     cities.sort(key=lambda c: -(c["population"] or 0))
 
-    def rank_by(values):
-        """values: iterable of (number, id). Returns id -> 1-based rank, descending."""
-        ordered = sorted(values, key=lambda t: (-t[0], t[1]))
-        return {cid: i + 1 for i, (_, cid) in enumerate(ordered)}
+    def rank_by(key):
+        """One rank per city for `key`, descending; ties keep population order."""
 
-    ranks = {
-        "population": rank_by((c["population"], c["id"]) for c in cities if c.get("population") is not None),
-        "gdp": rank_by((c["gdp"], c["id"]) for c in cities if c.get("gdp") is not None),
-        "gdp_per_capita": rank_by(
-            (c["gdp"] / c["population"], c["id"])
-            for c in cities
-            if c.get("population") and c.get("gdp")
-        ),
-        "growth": rank_by((c["growth"], c["id"]) for c in cities if c.get("growth") is not None),
-    }
-    for key in ("food", "production", "gold", "science", "culture"):
-        vals = sorted(((c["yields"].get(key), c["id"]) for c in cities if c["yields"].get(key) is not None), key=lambda t: (-(t[0] or 0), t[1]))
-        ranks[key] = {cid: i + 1 for i, (_, cid) in enumerate(vals)}
+        def value(c):
+            if key == "gdp_per_capita":
+                return c["gdp"] / c["population"] if c.get("gdp") and c.get("population") else None
+            if key in ("population", "gdp", "growth"):
+                return c.get(key)
+            return c["yields"].get(key)
+
+        have = [c for c in cities if value(c) is not None]
+        have.sort(key=lambda c: -value(c))  # stable: ties stay in population order
+        return {c["id"]: i for i, c in enumerate(have, 1)}
+
+    ranks = {key: rank_by(key) for key in RANK_KEYS}
     for c in cities:
-        c["ranks"] = {k: ranks.get(k, {}).get(c["id"]) for k in ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")}
+        c["ranks"] = {k: ranks.get(k, {}).get(c["id"]) for k in RANK_KEYS}
 
     pops = sorted((c["population"] or 0, c["id"]) for c in cities)
     for c in cities:
@@ -189,14 +193,21 @@ def build() -> None:
 
 
 def _growth(series):
-    """Population change between the first and last year of the series (None if either is missing)."""
+    """Population change between the first and last year of the series.
+
+    None if either end is missing, or if the rate is outside +/- MAX_GROWTH: a county
+    that "grew" by a quarter between two published figures is a data artefact (a
+    boundary change or two vintages), not growth -- the same rule as the upstream
+    pipeline (pipeline/build/growth.py).
+    """
     if not series or len(series) < 2:
         return None
     years = sorted(int(y) for y in series)
     first, last = series[str(years[0])], series[str(years[-1])]
     if not first:
         return None
-    return round(last / first - 1, 4)
+    rate = last / first - 1
+    return round(rate, 4) if abs(rate) <= MAX_GROWTH else None
 
 
 def _pop_series(row):

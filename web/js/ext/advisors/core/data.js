@@ -15,6 +15,9 @@ const COUNTY_LENS = {
   // county lenses: columns that exist in counties.json only (land cover, grain); the rest stay null
   faith: "faith", faith_tradition: "faith_tradition", amenities: "amenities", disasters: "disasters", veterans_pct: "veterans",
 };
+// counties.json carries the grain output under an opaque column key; the tables, filters and the map
+// need a readable one, so it is aliased by its label. Everything else keeps its own key.
+const OPAQUE_COLUMN_ALIAS = { "粮食产量": "grain" };
 // County measures we can roll up to states and metros as population-weighted means.
 const ROLLUP = ["density", "poverty", "median_age", "foreign_born", "bachelors", "broadband", "commute", "homeownership", "uninsured", "faith", "amenities"];
 // Rolled-up means that only approximate the area's true value (a median, a mean of rates or of an index).
@@ -229,11 +232,17 @@ export function buildData(app) {
   if (counties) {
     const cols = counties.columns;
     const cityName = new Map(cities.map((c) => [c.id, c.name]));
+    // opaque column key → readable key, matched on the label so it survives a rename of the column.
+    const aliasOf = new Map();
+    for (const [label, alias] of Object.entries(OPAQUE_COLUMN_ALIAS)) {
+      for (const field of counties.fields) if (field.label === label) aliasOf.set(field.key, alias);
+    }
     // counties.json carries the faith_tradition category id; tables and filters read better with its name.
     const tradName = new Map((app.lensById?.get("faith_tradition")?.categories || []).map((c) => [c.id, c.name]));
     const countyRows = cRows.map(({ r, i }) => {
       const v = {};
       cols.forEach((k, j) => (v[k] = r[j]));
+      for (const [key, alias] of aliasOf) v[alias] = v[key];
       v.metro = v.cbsa ? cityName.get(v.cbsa) || null : null;
       if (v.faith_tradition != null) v.faith_tradition = tradName.get(v.faith_tradition) || v.faith_tradition;
       return { key: v.geoid, name: shortCounty(v.name), full: v.name, sub: v.state, level: "counties", ref: i, v };
@@ -244,8 +253,8 @@ export function buildData(app) {
     const rowByWorld = new Map(countyRows.map((r) => [r.ref, r]));
     // Counties smaller than a hex own no cell: counties.json `cell` (the hex nearest the county's centre) stands in.
     const cellsOfRow = (r) => countyCells.get(r.ref) || (Number.isInteger(r.v.cell) ? [r.v.cell] : []);
-    const fields = counties.fields.filter((f) => f.key !== "cbsa" && f.key !== "geoid" && f.key !== "cell" && !String(f.key).includes("SECRET")).map((f) => ({
-      ...F(f.key, f.key === "name" ? "县市区" : f.label, f.format, { unit: f.unit, higher_is: f.higher_is, source: f.source, description: f.description, lens: COUNTY_LENS[f.key], group: groupOf(f.key) }),
+    const fields = counties.fields.filter((f) => f.key !== "cbsa" && f.key !== "geoid" && f.key !== "cell").map((f) => ({
+      ...F(aliasOf.get(f.key) || f.key, f.key === "name" ? "县市区" : f.label, f.format, { unit: f.unit, higher_is: f.higher_is, source: f.source, description: f.description, lens: COUNTY_LENS[f.key], group: groupOf(aliasOf.get(f.key) || f.key) }),
     }));
     fields.splice(2, 0, F("metro", "县市区", "text", { group: "名称", description: "该县市区在地图上对应的城市条目。" }));
     counties_ = makeLevel({
@@ -294,7 +303,7 @@ function groupOf(k) {
   if (["income", "home_value", "poverty", "homeownership", "uninsured"].includes(k)) return "繁荣";
   if (["bachelors", "broadband", "universities"].includes(k)) return "知识";
   if (["commute"].includes(k)) return "日常生活";
-  if (["forest", "crop", "pasture", "developed", "land_km2"].includes(k)) return "土地";
+  if (["forest", "crop", "pasture", "developed", "land_km2", "grain"].includes(k)) return "土地";
   if (["name", "state", "metro"].includes(k)) return "名称";
   if (["faith", "faith_tradition"].includes(k)) return "信仰";
   if (["amenities", "mhlth", "loneliness"].includes(k)) return "福祉";

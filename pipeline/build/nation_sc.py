@@ -12,6 +12,9 @@ REQUIRES = ["_world", "cities.json", "states.json"]
 PRODUCES = ["nation.json"]
 
 YEAR = 2023
+# A province that "grew" by more than a quarter between two published figures is a
+# data artefact, not growth, so the rate is published as null.
+MAX_GROWTH = 0.25
 
 
 def build() -> None:
@@ -76,7 +79,10 @@ def build() -> None:
     series = [c.get("pop_series") or {} for c in cities]
     p0 = sum(float(s.get("2020") or 0) for s in series)
     p1 = sum(float(s.get("2024") or 0) for s in series)
-    growth = round(p1 / p0 - 1, 5) if p0 and p1 else None
+    growth = None
+    if p0 and p1:
+        rate = p1 / p0 - 1
+        growth = round(rate, 5) if abs(rate) <= MAX_GROWTH else None
 
     write_web("nation.json", {
         "vintage": f"四川统计年鉴 {YEAR} 与各市州统计公报",

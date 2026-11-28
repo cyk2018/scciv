@@ -17,6 +17,9 @@ REQUIRES = ["_world", "datav_boundaries", "resources.json"]
 PRODUCES = ["states.json"]
 
 YEAR = 2023
+# A prefecture that "grew" by more than a quarter between two published figures is a
+# data artefact, not growth, so the rate is published as null.
+MAX_GROWTH = 0.25
 
 
 def build() -> None:
@@ -93,7 +96,10 @@ def build() -> None:
         if len(pop_series) > 1:
             ys = sorted(int(y) for y in pop_series)
             first = pop_series[str(ys[0])]
-            growth = round(pop_series[str(ys[-1])] / first - 1, 4) if first else None
+            if first:
+                rate = pop_series[str(ys[-1])] / first - 1
+                # Outside +/- MAX_GROWTH the change is a data artefact, not growth.
+                growth = round(rate, 4) if abs(rate) <= MAX_GROWTH else None
             growth_years = [ys[0], ys[-1]]
 
         states.append({
@@ -128,10 +134,12 @@ def build() -> None:
         })
 
     for key in ("food", "production", "gold", "science", "culture"):
-        vals = sorted(((s["yields"].get(key), s["fips"]) for s in states if s["yields"].get(key) is not None), key=lambda t: (-(t[0] or 0), t[1]))
-        ranks = {fips: i + 1 for i, (_, fips) in enumerate(vals)}
+        # Stable sort: a tie keeps the prefecture order of the list, as upstream does.
+        ranked = sorted((s for s in states if s["yields"].get(key) is not None), key=lambda s: -(s["yields"][key] or 0))
+        for r, s in enumerate(ranked, 1):
+            s["ranks"][key] = r
         for s in states:
-            s["ranks"][key] = ranks.get(s["fips"])
+            s["ranks"].setdefault(key, None)
 
     write_web("states.json", states)
 

@@ -20,8 +20,10 @@ SITE = DIST / NAME
 SOURCE_ZIP = f"{NAME}-source.zip"
 
 # What goes into the source zip (relative to ROOT). Downloads, caches and build output are left out: anyone can
-# recreate them with `python -m pipeline all`.
-SOURCE_ITEMS = ["README.md", "LICENSE", "pyproject.toml", ".gitignore", "pipeline", "tests", "web"]
+# recreate them with `python -m pipeline all`. `data/research` stays in: it holds the hand-collected numbers
+# from the yearbooks and the public bulletins, which are the provenance ledger the pipeline reads from --
+# without it the data cannot be rebuilt. `docs` holds the data contracts.
+SOURCE_ITEMS = ["README.md", "LICENSE", "pyproject.toml", ".gitignore", "docs", "data/research", "pipeline", "tests", "web"]
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 SKIP_SUFFIXES = {".pyc", ".part"}
 # Dev-only pages (art gallery, trailer maker) ship in the source zip but not on the public site.
