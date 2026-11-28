@@ -69,6 +69,15 @@ class SichuanUiContractTests(unittest.TestCase):
         self.assertNotIn('String(f.key).includes("SECRET")', text)
         self.assertIn("v[alias] = v[key]", text)
 
+    def test_the_deployed_site_carries_the_source_zip(self):
+        """The help panel links scciv-source.zip, so the Pages workflow must publish the bundle."""
+        help_text = source("web/js/app/help.js")
+        self.assertIn('href="scciv-source.zip"', help_text)
+        workflow = source(".github/workflows/pages.yml")
+        self.assertIn("python -m pipeline package", workflow)
+        self.assertIn("path: dist/scciv", workflow)
+        self.assertNotIn("path: web", workflow)
+
     def test_county_to_prefecture_links_accept_full_names_and_abbreviations(self):
         world = source("web/js/world.js")
         self.assertIn("s.abbr === key || s.name === key", world)
