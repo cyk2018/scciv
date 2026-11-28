@@ -154,35 +154,24 @@ def build() -> None:
             "peers": [],
         })
 
-    # ranks and peers
+    # ranks and peers. Every rank is 1 = highest (for growth: 1 = fastest).
     cities.sort(key=lambda c: -(c["population"] or 0))
-    def rank_of(key, reverse=True):
-        values = [(c[key], c["id"]) for c in cities if c.get(key) is not None]
-        values.sort(key=lambda t: (-t[0] if reverse else t[0], -(c_pop[t[1]]) if False else 0))
-        out = {}
-        for i, (v, cid) in enumerate(values):
-            out[cid] = i + 1
-        return out
 
-    def c_pop(cid):
-        for c in cities:
-            if c["id"] == cid:
-                return c["population"] or 0
-        return 0
+    def rank_by(values):
+        """values: iterable of (number, id). Returns id -> 1-based rank, descending."""
+        ordered = sorted(values, key=lambda t: (-t[0], t[1]))
+        return {cid: i + 1 for i, (_, cid) in enumerate(ordered)}
 
     ranks = {
-        "population": rank_of("population"),
-        "gdp": rank_of("gdp"),
-        "gdp_per_capita": {},
-        "growth": {},
-        "food": rank_of("yields.food"),
+        "population": rank_by((c["population"], c["id"]) for c in cities if c.get("population") is not None),
+        "gdp": rank_by((c["gdp"], c["id"]) for c in cities if c.get("gdp") is not None),
+        "gdp_per_capita": rank_by(
+            (c["gdp"] / c["population"], c["id"])
+            for c in cities
+            if c.get("population") and c.get("gdp")
+        ),
+        "growth": rank_by((c["growth"], c["id"]) for c in cities if c.get("growth") is not None),
     }
-    for c in cities:
-        if c["population"] and c["gdp"]:
-            ranks["gdp_per_capita"][c["id"]] = 0
-    gpc = sorted((c["gdp"] / c["population"], c["id"]) for c in cities if c["population"] and c["gdp"])
-    for i, (_, cid) in enumerate(gpc):
-        ranks["gdp_per_capita"][cid] = i + 1
     for key in ("food", "production", "gold", "science", "culture"):
         vals = sorted(((c["yields"].get(key), c["id"]) for c in cities if c["yields"].get(key) is not None), key=lambda t: (-(t[0] or 0), t[1]))
         ranks[key] = {cid: i + 1 for i, (_, cid) in enumerate(vals)}
