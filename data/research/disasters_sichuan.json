@@ -1,0 +1,1018 @@
+{
+  "vintage": "历史地震目录（2008—2025）+ 2023—2025年灾害损失",
+  "notes": "earthquakes：四川境内有重大影响或被官方目录收录的地震，震级/震中位置/深度来自中国地震台网（CENC）正式测定及中国地震局年度目录，伤亡与损失来自国务院、应急管理部等官方通报。city_losses：各市（州）最新一期《国民经济和社会发展统计公报》公布的自然灾害直接经济损失，统一换算为万元（原文多为亿元/万元，未做推算）；市（州）未公布该指标的记为 null。province_losses：四川省层面的年度灾害损失（与各市（州）口径不同，不可直接相加）。说明：四川没有与美式FEMA/EM-DAT对应的官方“灾害计数”口径，本文件只记录官方发布的灾情数量（如甘孜州2025年处置山洪地质等灾害643起）与受灾人次。2025年九龙县、冕宁县全年没有5级以上地震，2025年四川唯一5级以上地震为10月9日新龙县5.4级。",
+  "sources": {
+    "https://news.cctv.cn/china/20080519/106368.shtml": {
+      "title": "中国地震台网：四川汶川8.0级地震（2008年5月12日14时28分，北纬31.0度，东经103.4度）",
+      "publisher": "央视网（引中国地震台网）",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置与发震时刻的官方测定。"
+    },
+    "https://www.mod.gov.cn/gfbw/gfjy_index/4819294_4.html": {
+      "title": "汶川大地震伤亡与直接经济损失（69227人遇难、17923人失踪、直接经济损失8451亿元）",
+      "publisher": "中华人民共和国国防部",
+      "retrieved": "2026-11-27",
+      "note": "官方通报口径的遇难、失踪与经济损失。"
+    },
+    "https://www.ndrc.gov.cn/xxgk/zcfb/qt/200809/t20080924_967737.html": {
+      "title": "国务院《汶川地震灾后恢复重建总体规划》（国发〔2008〕31号）",
+      "publisher": "国家发展和改革委员会",
+      "retrieved": "2026-11-27",
+      "note": "截至2008年8月25日：遇难69226人、受伤374643人、失踪17923人。"
+    },
+    "https://cpc.people.com.cn/n/2013/0420/c64387-21209154.html": {
+      "title": "中国地震台网测定：四川省雅安市芦山县7.0级地震（北纬30.3度，东经103.0度，震源深度13公里）",
+      "publisher": "人民网（引中国地震台网）",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置、深度与发震时刻。"
+    },
+    "https://www.forestry.gov.cn/c/www/gwywj/40411.jhtml": {
+      "title": "国务院《芦山地震灾后恢复重建总体规划》：截至2013年5月23日遇难196人、失踪2人、受伤14785人",
+      "publisher": "国家林业和草原局（转发国务院文件）",
+      "retrieved": "2026-11-27",
+      "note": "官方伤亡统计口径。"
+    },
+    "https://news.cnr.cn/special/ls1/": {
+      "title": "芦山地震周年专题：截至2013年4月24日死亡196人、失踪21人、受伤11470人",
+      "publisher": "央广网",
+      "retrieved": "2026-11-27",
+      "note": "震后早期官方通报数据。"
+    },
+    "https://www.wenming.cn/specials/zxdj/xjp/zyjh/201411/t20141124_2305850.shtml": {
+      "title": "新华社：2014年11月22日16时55分四川康定6.3级地震（北纬30.3度，东经101.7度，震源深度约18公里）",
+      "publisher": "中国文明网（转新华社）",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置、深度；截至11月23日22时死亡5人、受伤54人、7.95万人受灾。"
+    },
+    "https://www.cneb.gov.cn/special/scjzgdz/": {
+      "title": "国家应急广播网：2017年8月8日21时19分四川阿坝州九寨沟县7.0级地震（北纬33.20度，东经103.82度，震源深度20千米）",
+      "publisher": "国家应急广播网",
+      "retrieved": "2026-11-27",
+      "note": "引中国地震台网测定与四川省政府新闻办通报：25人死亡、525人受伤、6人失联。"
+    },
+    "https://www.mem.gov.cn/xw/jyll/201906/t20190618_310839.shtml": {
+      "title": "中国地震台网正式测定：2019年6月17日22时55分四川宜宾市长宁县6.0级地震（北纬28.34度，东经104.90度，震源深度16千米）",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置、深度。"
+    },
+    "https://www.mem.gov.cn/xw/bndt/201906/t20190618_310848.shtml": {
+      "title": "应急管理部：截至2019年6月18日16时四川长宁6.0级地震13人遇难、199人受伤、142832人受灾",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "官方灾情通报。"
+    },
+    "https://www.mem.gov.cn/xw/yjglbgzdt/202301/t20230112_440396.shtml": {
+      "title": "应急管理部发布2022年全国十大自然灾害：9月5日四川泸定6.8级地震",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "甘孜、雅安等6市（州）24个县54.8万人受灾，死亡失踪117人，直接经济损失154.8亿元。"
+    },
+    "https://china.zjol.com.cn/sz/202209/t20220906_24760306.shtml": {
+      "title": "中国地震台网正式测定：2022年9月5日12时52分四川甘孜州泸定县6.8级地震（北纬29.59度，东经102.08度，震源深度16公里）",
+      "publisher": "浙江在线（引中国地震台网）",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置、深度。"
+    },
+    "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202304/t20230420_3893305.html": {
+      "title": "2023年全国5级以上地震目录（责任编辑：中国地震局）",
+      "publisher": "南京市应急管理局 / 中国地震局",
+      "retrieved": "2026-11-27",
+      "note": "四川条目：2023/1/26 3:49，29.63度N，102.01度E，深度11公里，M5.6，四川甘孜州泸定县。"
+    },
+    "https://www.cea-igp.ac.cn/kydt/279806.html": {
+      "title": "中国地震局地球物理研究所：2023年1月26日四川甘孜州泸定县5.6级地震研究",
+      "publisher": "中国地震局地球物理研究所",
+      "retrieved": "2026-11-27",
+      "note": "佐证该次地震的震级与震中位置。"
+    },
+    "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202403/t20240321_4190980.html": {
+      "title": "2024年全国5级以上地震目录（责任编辑：中国地震信息网）",
+      "publisher": "南京市应急管理局 / 中国地震信息网",
+      "retrieved": "2026-11-27",
+      "note": "四川条目：2024/5/27 11:07，28.25度N，100.70度E，深度8公里，M5.0，四川凉山州木里县。"
+    },
+    "https://xceq.xuancheng.gov.cn/News/show/1560975.html": {
+      "title": "据中国地震台网测定：2024年5月27日18时39分四川凉山州木里县4.1级地震（北纬28.24度，东经100.67度，震源深度8千米）",
+      "publisher": "宣城市地震局（转发中国地震台网测定）",
+      "retrieved": "2026-11-27",
+      "note": "同日另一次测定（M4.1），与目录中M5.0为不同事件。"
+    },
+    "https://news.china.com.cn/2024-10/10/content_117474324.shtml": {
+      "title": "据中国地震台网正式测定：2024年10月10日01时52分四川宜宾市兴文县4.5级地震（北纬28.12度，东经105.13度，震源深度10千米）",
+      "publisher": "中国网",
+      "retrieved": "2026-11-27",
+      "note": "震级、震中位置与深度。"
+    },
+    "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202501/t20250121_5062364.html": {
+      "title": "2025年全国5级以上地震目录（责任编辑：中国地震局）",
+      "publisher": "南京市应急管理局 / 中国地震局",
+      "retrieved": "2026-11-27",
+      "note": "四川条目：2025/10/9 13:17:38，30.84度N，99.86度E，深度10公里，M5.4，四川甘孜州新龙县。"
+    },
+    "https://data.earthquake.cn/upload/4fbb5b9d-9dbc-499f-974e-062f4500445c/58eb9784-8117-4d7a-87b9-7d35366703c2.pdf": {
+      "title": "中国地震局《2025年地震活动概况》：表2 2025年我国大陆地区5级以上地震目录",
+      "publisher": "国家地震科学数据中心 / 中国地震局",
+      "retrieved": "2026-11-27",
+      "note": "官方年度地震目录，确认2025年四川仅新龙县1次5级以上地震。"
+    },
+    "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202606/t20260612_5857718.html": {
+      "title": "2026年全国5级以上地震目录（责任编辑：中国地震台网中心，发布于2026-06-12）",
+      "publisher": "南京市应急管理局 / 中国地震台网中心",
+      "retrieved": "2026-11-27",
+      "note": "截至该目录，四川无5级以上地震记录。"
+    },
+    "https://www.mem.gov.cn/xw/yjglbgzdt/202408/t20240808_497247.shtml": {
+      "title": "应急管理部发布2024年7月全国自然灾害情况：7月20日四川雅安汉源县因暴雨突发山洪泥石流，造成41人死亡失踪",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "2024年四川主汛期重大灾害事件及伤亡。"
+    },
+    "https://sc.people.com.cn/n2/2024/0714/c345167-40911607.html": {
+      "title": "四川发布山洪灾害蓝色预警（涉及广元、巴中、南充、遂宁、绵阳、乐山、眉山、雅安、甘孜、凉山等49个县区）",
+      "publisher": "人民网四川频道",
+      "retrieved": "2026-11-27",
+      "note": "2024年7月13日强降雨预警范围。"
+    },
+    "https://sc.people.com.cn/n2/2024/0717/c345167-40915234.html": {
+      "title": "四川省防汛抗旱指挥部将四级防汛应急响应提升至三级（2024年7月17日20时）",
+      "publisher": "人民网四川频道",
+      "retrieved": "2026-11-27",
+      "note": "2024年7月四川主汛期应急响应级别与雨情。"
+    },
+    "https://sichuan.scol.com.cn/ggxw/202407/82563813.html": {
+      "title": "四川将四级防汛应急响应提升至三级（2024年7月9日20时）",
+      "publisher": "四川在线",
+      "retrieved": "2026-11-27",
+      "note": "2024年7月9日暴雨范围：巴中、南充、遂宁、广元、绵阳、德阳、达州、宜宾、广安等。"
+    },
+    "https://tjj.sc.gov.cn/scstjj/c112117/2025/3/17/159a4f075f5740da8d4f75dd09d511af.shtml": {
+      "title": "2024年四川省国民经济和社会发展统计公报",
+      "publisher": "四川省统计局、国家统计局四川调查总队",
+      "retrieved": "2026-11-27",
+      "note": "全年农作物受灾面积21.3万公顷；因洪涝和地质灾害造成直接经济损失137.9亿元，因地震灾害2.2亿元，因干旱和风雹12.5亿元。"
+    },
+    "https://tjgb.hongheiku.com/sjtjgb/68145.html": {
+      "title": "2025年四川省国民经济和社会发展统计公报",
+      "publisher": "四川省统计局、国家统计局四川调查总队（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "全年农作物受灾面积21.4万公顷；因洪涝和地质灾害造成直接经济损失80.9亿元，因地震灾害0.4亿元，因干旱、风雹、低温冷冻和雪等灾害11.1亿元。"
+    },
+    "https://epaper.scdaily.cn/shtml/scrb/20260317/1073728.html": {
+      "title": "2025年四川省国民经济和社会发展统计公报（四川日报电子版）",
+      "publisher": "四川日报",
+      "retrieved": "2026-11-27",
+      "note": "与统计公报库版本一致的2025年灾害损失数据。"
+    },
+    "https://czt.sc.gov.cn/scczt/c112164/2024/9/2/d520d49f3305422ba02bc802a1ae75b1/files/2023%E5%B9%B4%E5%BA%A6%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%8E%85%E9%83%A8%E9%97%A8%E5%86%B3%E7%AE%97.pdf": {
+      "title": "四川省应急管理厅2023年度部门决算：全年我省自然灾害共造成741.32万人次受灾……直接经济损失81.12亿元",
+      "publisher": "四川省应急管理厅",
+      "retrieved": "2026-11-27",
+      "note": "省级自然灾害受灾人次与直接经济损失的官方口径。"
+    },
+    "https://czt.sc.gov.cn/scczt/c082806/2025/9/1/81d33077480e4dc7a1947af2dad1e844/files/2024%E5%B9%B4%E5%BA%A6%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%8E%85%E9%83%A8%E9%97%A8%E5%86%B3%E7%AE%97.pdf": {
+      "title": "四川省应急管理厅2024年度部门决算：全省因灾死亡失踪人数、直接经济损失较近五年均值分别下降14.4%、46.3%",
+      "publisher": "四川省应急管理厅",
+      "retrieved": "2026-11-27",
+      "note": "仅发布相对变化，未发布2024年绝对灾损值，故绝对值取自省统计公报。"
+    },
+    "https://www.mem.gov.cn/xw/yjglbgzdt/202501/t20250117_516032.shtml": {
+      "title": "国家防灾减灾救灾委员会办公室 应急管理部发布2024年全国自然灾害基本情况",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "全国口径背景数据（四川分省数据见省统计公报）。"
+    },
+    "https://www.mem.gov.cn/xw/yjglbgzdt/202601/t20260116_592135.shtml": {
+      "title": "国家防灾减灾救灾委员会办公室 应急管理部发布2025年全国自然灾害情况",
+      "publisher": "应急管理部",
+      "retrieved": "2026-11-27",
+      "note": "全国口径背景数据；提及云南、四川、贵州、西藏在低温冷冻和雪灾中占全国六成以上。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/成都市/report/si-chuan-sheng-2025-nian-cheng-du-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "成都市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "成都市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/自贡市/report/si-chuan-sheng-zi-gong-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "自贡市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "自贡市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/攀枝花市/report/si-chuan-sheng-pan-zhi-hua-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "攀枝花市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "攀枝花市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/泸州市/report/si-chuan-sheng-lu-zhou-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao": {
+      "title": "泸州市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "泸州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/广元市/report/si-chuan-sheng-2025-nian-guang-yuan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao": {
+      "title": "广元市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广元市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/遂宁市/report/si-chuan-sheng-2025-nian-sui-ning-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "遂宁市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "遂宁市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/内江市/report/si-chuan-sheng-2025-nian-nei-jiang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao": {
+      "title": "内江市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "内江市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/乐山市/report/si-chuan-sheng-2025-nian-le-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "乐山市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "乐山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/南充市/report/si-chuan-sheng-2025-nian-nan-chong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "南充市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "南充市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/眉山市/report/si-chuan-sheng-2025-nian-mei-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "眉山市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "眉山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/宜宾市/report/si-chuan-sheng-yi-bin-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "宜宾市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "宜宾市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/广安市/report/si-chuan-sheng-2025-nian-guang-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "广安市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/达州市/report/si-chuan-sheng-2025-nian-da-zhou-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "达州市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "达州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/雅安市/report/si-chuan-sheng-2025-nian-ya-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "雅安市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "雅安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/巴中市/report/si-chuan-sheng-2025-nian-ba-zhong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "巴中市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "巴中市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/资阳市/report/si-chuan-sheng-zi-yang-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "资阳市2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "资阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/阿坝藏族羌族自治州/report/si-chuan-sheng-a-ba-zang-zu-qiang-zu-zi-zhi-zhou-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "阿坝藏族羌族自治州2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "阿坝藏族羌族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/甘孜藏族自治州/report/si-chuan-sheng-gan-zi-zang-zu-zi-zhi-zhou-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "甘孜藏族自治州2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "甘孜藏族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2025/四川省/凉山彝族自治州/report/si-chuan-sheng-2025-nian-liang-shan-zhou-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "凉山彝族自治州2025年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "凉山彝族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/成都市/report/si-chuan-sheng-2024-nian-cheng-du-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "成都市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "成都市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/攀枝花市/report/si-chuan-sheng-pan-zhi-hua-shi-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "攀枝花市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "攀枝花市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/泸州市/report/si-chuan-sheng-lu-zhou-shi-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "泸州市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "泸州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/德阳市/report/si-chuan-sheng-2024-nian-de-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "德阳市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "德阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/绵阳市/report/si-chuan-sheng-2024-nian-mian-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "绵阳市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "绵阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/广元市/report/si-chuan-sheng-2024-nian-guang-yuan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "广元市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广元市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/遂宁市/report/si-chuan-sheng-2024-nian-sui-ning-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "遂宁市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "遂宁市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/内江市/report/si-chuan-sheng-2024-nian-nei-jiang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "内江市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "内江市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/乐山市/report/si-chuan-sheng-2024-nian-le-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "乐山市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "乐山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/南充市/report/si-chuan-sheng-2024-nian-nan-chong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "南充市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "南充市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/眉山市/report/si-chuan-sheng-2024-nian-mei-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "眉山市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "眉山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/宜宾市/report/si-chuan-sheng-yi-bin-shi-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "宜宾市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "宜宾市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/广安市/report/si-chuan-sheng-2024-nian-guang-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "广安市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/达州市/report/si-chuan-sheng-2024-nian-da-zhou-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "达州市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "达州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/雅安市/report/si-chuan-sheng-2024-nian-ya-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "雅安市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "雅安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/巴中市/report/si-chuan-sheng-2024-nian-ba-zhong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "巴中市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "巴中市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/资阳市/report/si-chuan-sheng-zi-yang-shi-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "资阳市2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "资阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/阿坝藏族羌族自治州/report/si-chuan-sheng-a-ba-zang-zu-qiang-zu-zi-zhi-zhou-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "阿坝藏族羌族自治州2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "阿坝藏族羌族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/甘孜藏族自治州/report/si-chuan-sheng-gan-zi-zang-zu-zi-zhi-zhou-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "甘孜藏族自治州2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "甘孜藏族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2024/四川省/凉山彝族自治州/report/si-chuan-sheng-liang-shan-zhou-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "凉山彝族自治州2024年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "凉山彝族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/成都市/report/si-chuan-sheng-2023-nian-cheng-du-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "成都市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "成都市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/自贡市/report/si-chuan-sheng-zi-gong-shi-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "自贡市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "自贡市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/攀枝花市/report/si-chuan-sheng-pan-zhi-hua-shi-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "攀枝花市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "攀枝花市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/泸州市/report/si-chuan-sheng-lu-zhou-shi-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "泸州市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "泸州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/德阳市/report/si-chuan-sheng-2023-nian-de-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "德阳市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "德阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/绵阳市/report/si-chuan-sheng-2023-nian-mian-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "绵阳市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "绵阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/广元市/report/si-chuan-sheng-2023-nian-guang-yuan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "广元市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广元市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/遂宁市/report/si-chuan-sheng-2023-nian-sui-ning-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "遂宁市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "遂宁市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/内江市/report/si-chuan-sheng-2023-nian-nei-jiang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "内江市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "内江市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/乐山市/report/si-chuan-sheng-2023-nian-le-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "乐山市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "乐山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/南充市/report/si-chuan-sheng-2023-nian-nan-chong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "南充市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "南充市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/眉山市/report/si-chuan-sheng-2023-nian-mei-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "眉山市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "眉山市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/宜宾市/report/si-chuan-sheng-yi-bin-shi-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "宜宾市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "宜宾市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/广安市/report/si-chuan-sheng-2023-nian-guang-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "广安市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "广安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/达州市/report/si-chuan-sheng-2023-nian-da-zhou-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "达州市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "达州市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/雅安市/report/si-chuan-sheng-2023-nian-ya-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "雅安市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "雅安市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/巴中市/report/si-chuan-sheng-2023-nian-ba-zhong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "巴中市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "巴中市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/资阳市/report/si-chuan-sheng-zi-yang-shi-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "资阳市2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "资阳市统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/阿坝藏族羌族自治州/report/si-chuan-sheng-a-ba-zang-zu-qiang-zu-zi-zhi-zhou-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "阿坝藏族羌族自治州2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "阿坝藏族羌族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/甘孜藏族自治州/report/si-chuan-sheng-gan-zi-zang-zu-zi-zhi-zhou-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "甘孜藏族自治州2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "甘孜藏族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    },
+    "http://www.maptable.com/tjgb/2023/四川省/凉山彝族自治州/report/si-chuan-sheng-liang-shan-zhou-2023-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2": {
+      "title": "凉山彝族自治州2023年国民经济和社会发展统计公报（统计公报库转载）",
+      "publisher": "凉山彝族自治州统计局（统计公报库转载）",
+      "retrieved": "2026-11-27",
+      "note": "市州灾损与安全生产数据取自该年统计公报的“环境保护和应急管理/安全生产”段落。"
+    }
+  },
+  "earthquakes": [
+    {
+      "name": "2008年汶川地震",
+      "magnitude": 8.0,
+      "magnitude_type": "Ms（面波震级）",
+      "date": "2008-05-12",
+      "time": "14:28",
+      "lat": 31.0,
+      "lon": 103.4,
+      "depth_km": 15,
+      "place": "四川省阿坝州汶川县（震中在映秀镇附近）",
+      "deaths": 69227,
+      "missing": 17923,
+      "injured": 374643,
+      "affected": 46250000,
+      "direct_loss_yuan": 845100000000,
+      "note": "中国地震台网最初测定7.8级，后修正为Ms8.0。遇难69,227人、失踪17,923人（国防部通报）；国务院灾后重建规划截至2008年8月25日的统计为遇难69,226人、失踪17,923人、受伤374,643人。",
+      "_sources": [
+        "https://news.cctv.cn/china/20080519/106368.shtml",
+        "https://www.mod.gov.cn/gfbw/gfjy_index/4819294_4.html",
+        "https://www.ndrc.gov.cn/xxgk/zcfb/qt/200809/t20080924_967737.html"
+      ]
+    },
+    {
+      "name": "2013年芦山地震（雅安地震）",
+      "magnitude": 7.0,
+      "magnitude_type": "Ms",
+      "date": "2013-04-20",
+      "time": "08:02",
+      "lat": 30.3,
+      "lon": 103.0,
+      "depth_km": 13,
+      "place": "四川省雅安市芦山县龙门乡、宝盛乡、太平镇交界",
+      "deaths": 196,
+      "missing": 2,
+      "injured": 14785,
+      "note": "国务院《芦山地震灾后恢复重建总体规划》口径：截至2013年5月23日遇难196人、失踪2人、受伤14,785人；截至4月24日的通报为死亡196人、失踪21人、受伤11,470人。",
+      "_sources": [
+        "https://cpc.people.com.cn/n/2013/0420/c64387-21209154.html",
+        "https://www.forestry.gov.cn/c/www/gwywj/40411.jhtml",
+        "https://news.cnr.cn/special/ls1/"
+      ]
+    },
+    {
+      "name": "2014年康定地震",
+      "magnitude": 6.3,
+      "magnitude_type": "Ms",
+      "date": "2014-11-22",
+      "time": "16:55",
+      "lat": 30.3,
+      "lon": 101.7,
+      "depth_km": 18,
+      "place": "四川省甘孜州康定县境内",
+      "deaths": 5,
+      "missing": 0,
+      "injured": 54,
+      "affected": 79500,
+      "note": "截至2014年11月23日22时统计：死亡5人、受伤54人、7.95万人受灾。",
+      "_sources": [
+        "https://www.wenming.cn/specials/zxdj/xjp/zyjh/201411/t20141124_2305850.shtml"
+      ]
+    },
+    {
+      "name": "2017年九寨沟地震",
+      "magnitude": 7.0,
+      "magnitude_type": "Ms",
+      "date": "2017-08-08",
+      "time": "21:19",
+      "lat": 33.2,
+      "lon": 103.82,
+      "depth_km": 20,
+      "place": "四川省阿坝州九寨沟县",
+      "deaths": 25,
+      "missing": 6,
+      "injured": 525,
+      "note": "四川省政府新闻办通报（截至2017年8月13日20时）：25人死亡（其中24名遇难者身份已确认）、525人受伤、6人失联。",
+      "_sources": [
+        "https://www.cneb.gov.cn/special/scjzgdz/"
+      ]
+    },
+    {
+      "name": "2019年长宁地震",
+      "magnitude": 6.0,
+      "magnitude_type": "Ms",
+      "date": "2019-06-17",
+      "time": "22:55",
+      "lat": 28.34,
+      "lon": 104.9,
+      "depth_km": 16,
+      "place": "四川省宜宾市长宁县",
+      "deaths": 13,
+      "missing": 0,
+      "injured": 199,
+      "affected": 142832,
+      "note": "应急管理部：截至2019年6月18日16时，13人遇难、199人受伤、142,832人受灾、紧急转移安置8,447人。",
+      "_sources": [
+        "https://www.mem.gov.cn/xw/jyll/201906/t20190618_310839.shtml",
+        "https://www.mem.gov.cn/xw/bndt/201906/t20190618_310848.shtml"
+      ]
+    },
+    {
+      "name": "2022年泸定地震",
+      "magnitude": 6.8,
+      "magnitude_type": "Ms",
+      "date": "2022-09-05",
+      "time": "12:52",
+      "lat": 29.59,
+      "lon": 102.08,
+      "depth_km": 16,
+      "place": "四川省甘孜州泸定县",
+      "deaths": null,
+      "missing": null,
+      "deaths_missing": 117,
+      "affected": 548000,
+      "direct_loss_yuan": 15480000000,
+      "note": "应急管理部2022年全国十大自然灾害：甘孜、雅安等6市（州）24个县（市、区）54.8万人受灾，因灾死亡失踪117人，直接经济损失154.8亿元。死亡与失踪人数官方未分列。",
+      "_sources": [
+        "https://www.mem.gov.cn/xw/yjglbgzdt/202301/t20230112_440396.shtml",
+        "https://china.zjol.com.cn/sz/202209/t20220906_24760306.shtml"
+      ]
+    },
+    {
+      "name": "2023年1月泸定5.6级地震",
+      "magnitude": 5.6,
+      "magnitude_type": "M",
+      "date": "2023-01-26",
+      "time": "03:49",
+      "lat": 29.63,
+      "lon": 102.01,
+      "depth_km": 11,
+      "place": "四川省甘孜州泸定县",
+      "deaths": null,
+      "note": "中国地震台网/中国地震局年度5级以上地震目录收录；未检索到官方发布的伤亡或损失数据。",
+      "_sources": [
+        "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202304/t20230420_3893305.html",
+        "https://www.cea-igp.ac.cn/kydt/279806.html"
+      ]
+    },
+    {
+      "name": "2024年木里5.0级地震",
+      "magnitude": 5.0,
+      "magnitude_type": "M",
+      "date": "2024-05-27",
+      "time": "11:07",
+      "lat": 28.25,
+      "lon": 100.7,
+      "depth_km": 8,
+      "place": "四川省凉山州木里县",
+      "deaths": null,
+      "note": "中国地震信息网2024年度5级以上地震目录收录。同日18时39分中国地震台网另测定该县4.1级地震（北纬28.24度、东经100.67度、深度8千米），为另一次事件。",
+      "_sources": [
+        "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202403/t20240321_4190980.html",
+        "https://xceq.xuancheng.gov.cn/News/show/1560975.html"
+      ]
+    },
+    {
+      "name": "2024年兴文4.5级地震",
+      "magnitude": 4.5,
+      "magnitude_type": "M",
+      "date": "2024-10-10",
+      "time": "01:52",
+      "lat": 28.12,
+      "lon": 105.13,
+      "depth_km": 10,
+      "place": "四川省宜宾市兴文县",
+      "deaths": null,
+      "note": "中国地震台网正式测定；中国地震局启动四级应急服务响应。未检索到官方伤亡或损失数据。",
+      "_sources": [
+        "https://news.china.com.cn/2024-10/10/content_117474324.shtml"
+      ]
+    },
+    {
+      "name": "2025年新龙5.4级地震",
+      "magnitude": 5.4,
+      "magnitude_type": "Ms",
+      "date": "2025-10-09",
+      "time": "13:17:38",
+      "lat": 30.84,
+      "lon": 99.86,
+      "depth_km": 10,
+      "place": "四川省甘孜州新龙县",
+      "deaths": null,
+      "note": "中国地震局《2025年地震活动概况》表2收录；这是2025年四川唯一一次5级以上地震（九龙县、冕宁县全年未收录5级以上地震）。",
+      "_sources": [
+        "https://data.earthquake.cn/upload/4fbb5b9d-9dbc-499f-974e-062f4500445c/58eb9784-8117-4d7a-87b9-7d35366703c2.pdf",
+        "https://safety.nanjing.gov.cn/gzzt/zt/fzjz/202501/t20250121_5062364.html"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "2024年7月四川主汛期强降雨",
+      "type": "暴雨洪涝/山洪地质灾害",
+      "date": "2024-07-09",
+      "scope": "巴中、南充、遂宁、广元、绵阳、德阳、达州、宜宾、广安、乐山、眉山、雅安、甘孜、凉山等市州",
+      "detail": "7月9日20时四川省防汛抗旱指挥部将防汛应急响应由四级提升至三级；7月13日发布山洪灾害蓝色预警，涉及49个县（市、区）；7月17日20时再提升至三级响应。7月20日四川雅安汉源县因暴雨突发山洪泥石流，造成41人死亡失踪。",
+      "deaths": 41,
+      "deaths_missing": 41,
+      "_sources": [
+        "https://sichuan.scol.com.cn/ggxw/202407/82563813.html",
+        "https://sc.people.com.cn/n2/2024/0714/c345167-40911607.html",
+        "https://sc.people.com.cn/n2/2024/0717/c345167-40915234.html",
+        "https://www.mem.gov.cn/xw/yjglbgzdt/202408/t20240808_497247.shtml"
+      ]
+    },
+    {
+      "name": "2025年四川汛期",
+      "type": "洪涝、地质灾害与低温雨雪",
+      "date": "2025-01-01",
+      "scope": "全省",
+      "detail": "2025年省统计公报：全年农作物受灾面积21.4万公顷（绝收1.5万公顷），四级防汛应急响应9次；因洪涝和地质灾害造成直接经济损失80.9亿元，因地震灾害0.4亿元，因干旱、风雹、低温冷冻和雪等灾害11.1亿元。甘孜州全年应对16轮强降雨、处置山洪地质等灾害643起。",
+      "_sources": [
+        "https://tjgb.hongheiku.com/sjtjgb/68145.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20260317/1073728.html"
+      ]
+    }
+  ],
+  "province_losses": {
+    "2023": {
+      "loss_wan": 811200,
+      "affected_person_times_wan": 741.32,
+      "note": "四川省应急管理厅2023年度部门决算：自然灾害致741.32万人次受灾，直接经济损失81.12亿元。",
+      "_sources": [
+        "https://czt.sc.gov.cn/scczt/c112164/2024/9/2/d520d49f3305422ba02bc802a1ae75b1/files/2023%E5%B9%B4%E5%BA%A6%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%BA%94%E6%80%A5%E7%AE%A1%E7%90%86%E5%8E%85%E9%83%A8%E9%97%A8%E5%86%B3%E7%AE%97.pdf"
+      ]
+    },
+    "2024": {
+      "loss_wan": 1526000,
+      "crop_affected_ha_wan": 21.3,
+      "note": "省统计公报分项：洪涝和地质灾害137.9亿元 + 地震灾害2.2亿元 + 干旱和风雹12.5亿元 = 152.6亿元。",
+      "_sources": [
+        "https://tjj.sc.gov.cn/scstjj/c112117/2025/3/17/159a4f075f5740da8d4f75dd09d511af.shtml"
+      ]
+    },
+    "2025": {
+      "loss_wan": 924000,
+      "crop_affected_ha_wan": 21.4,
+      "note": "省统计公报分项：洪涝和地质灾害80.9亿元 + 地震灾害0.4亿元 + 干旱/风雹/低温冷冻和雪11.1亿元 = 92.4亿元。",
+      "_sources": [
+        "https://tjgb.hongheiku.com/sjtjgb/68145.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20260317/1073728.html"
+      ]
+    }
+  },
+  "city_losses": {
+    "成都": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报只公布生产安全事故与火灾损失（交通事故440.0万元、火灾直接财产损失0.6亿元），未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/成都市/report/si-chuan-sheng-2025-nian-cheng-du-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "fire_loss_wan": 6000,
+      "traffic_loss_wan": 440.0
+    },
+    "自贡": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/自贡市/report/si-chuan-sheng-zi-gong-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "攀枝花": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/攀枝花市/report/si-chuan-sheng-pan-zhi-hua-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "泸州": {
+      "year": 2025,
+      "loss_wan": 105000,
+      "note": "2025年市统计公报：全年受灾人口16.6万人，因灾死亡7人，农作物受灾面积7974公顷，倒塌房屋140间，直接经济损失10.5亿元。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/泸州市/report/si-chuan-sheng-lu-zhou-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao"
+      ],
+      "all_years": {
+        "2023": 213700,
+        "2024": 372700,
+        "2025": 105000
+      },
+      "deaths": 7,
+      "affected_wan": 16.6
+    },
+    "德阳": {
+      "year": 2024,
+      "loss_wan": 14000,
+      "note": "2024年市统计公报：倒塌房屋31户67间、严重损坏35户78间，直接经济损失1.4亿元；2025年公报未公布同类数值，故以2024年为最新可得年份。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2024/四川省/德阳市/report/si-chuan-sheng-2024-nian-de-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "all_years": {
+        "2023": 21000,
+        "2024": 14000
+      }
+    },
+    "绵阳": {
+      "year": 2024,
+      "loss_wan": null,
+      "note": "2024/2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2024/四川省/绵阳市/report/si-chuan-sheng-2024-nian-mian-yang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "广元": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/广元市/report/si-chuan-sheng-2025-nian-guang-yuan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao"
+      ]
+    },
+    "遂宁": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/遂宁市/report/si-chuan-sheng-2025-nian-sui-ning-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "内江": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/内江市/report/si-chuan-sheng-2025-nian-nei-jiang-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao"
+      ]
+    },
+    "乐山": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报只公布生产安全事故（直接经济损失2655.1万元）与火灾损失，未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/乐山市/report/si-chuan-sheng-2025-nian-le-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "fire_loss_wan": null,
+      "production_safety_loss_wan": 2655.1
+    },
+    "南充": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/南充市/report/si-chuan-sheng-2025-nian-nan-chong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "眉山": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/眉山市/report/si-chuan-sheng-2025-nian-mei-shan-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "宜宾": {
+      "year": 2025,
+      "loss_wan": 34400,
+      "note": "2025年市统计公报：因自然灾害造成直接经济损失3.44亿元，因地震灾害造成直接经济损失0.04亿元（两项分别发布）；全年农作物受灾面积12066.09公顷。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/宜宾市/report/si-chuan-sheng-yi-bin-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "components_wan": {
+        "自然灾害": 34400,
+        "地震灾害": 400
+      },
+      "all_years": {
+        "2023": {
+          "洪涝": 4300,
+          "地震": 7200
+        },
+        "2024": {
+          "洪涝": 7891.3,
+          "地震": 66.05
+        },
+        "2025": {
+          "自然灾害": 34400,
+          "地震": 400
+        }
+      }
+    },
+    "广安": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/广安市/report/si-chuan-sheng-2025-nian-guang-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "达州": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/达州市/report/si-chuan-sheng-2025-nian-da-zhou-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "雅安": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失；该市2024年7月汉源县山洪泥石流（41人死亡失踪）见 earthquakes/events 段落。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/雅安市/report/si-chuan-sheng-2025-nian-ya-an-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "巴中": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年市统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/巴中市/report/si-chuan-sheng-2025-nian-ba-zhong-shi-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    },
+    "资阳": {
+      "year": 2025,
+      "loss_wan": 887.2,
+      "note": "2025年市统计公报：因洪涝和地质灾害造成直接经济损失877.4万元，因干旱和风雹灾害造成直接经济损失9.8万元（两项合计887.2万元）。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/资阳市/report/si-chuan-sheng-zi-yang-shi-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "components_wan": {
+        "洪涝和地质灾害": 877.4,
+        "干旱和风雹": 9.8
+      },
+      "all_years": {
+        "2023": 31000,
+        "2024": {
+          "洪涝和地质灾害": 6000,
+          "干旱和风雹": 200
+        },
+        "2025": {
+          "洪涝和地质灾害": 877.4,
+          "干旱和风雹": 9.8
+        }
+      }
+    },
+    "阿坝州": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年州统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/阿坝藏族羌族自治州/report/si-chuan-sheng-a-ba-zang-zu-qiang-zu-zi-zhi-zhou-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "disaster_count": null
+    },
+    "甘孜州": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年州统计公报未公布自然灾害直接经济损失，但公布了灾害处置起数。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/甘孜藏族自治州/report/si-chuan-sheng-gan-zi-zang-zu-zi-zhi-zhou-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ],
+      "disaster_count": 643,
+      "disaster_count_note": "全年成功应对16轮强降雨，科学处置山洪地质等灾害643起；人为森林火灾1起。",
+      "flood_rounds": 16
+    },
+    "凉山州": {
+      "year": 2025,
+      "loss_wan": null,
+      "note": "2025年州统计公报未公布自然灾害直接经济损失。",
+      "_sources": [
+        "http://www.maptable.com/tjgb/2025/四川省/凉山彝族自治州/report/si-chuan-sheng-2025-nian-liang-shan-zhou-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2"
+      ]
+    }
+  }
+}

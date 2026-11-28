@@ -1,0 +1,242 @@
+"""cities.json — the 183 county-level cities of Sichuan, on the map.
+
+A "city" here is a county-level division (县市区) and its government seat:
+183 of them, which gives the map a consistent banner density across the
+province.  Every figure comes from the census and the statistical yearbook;
+the industry breakdown follows the published rule in sc_common.JOB_RULE.
+"""
+
+from __future__ import annotations
+
+import math
+
+from ..core.store import load_interim, save_interim, write_web
+from . import sc_common
+from .sc_geo import county_cells, grid, land_cell_for, projection, world
+
+REQUIRES = ["_world", "datav_boundaries", "osm_features"]
+PRODUCES = ["cities.json"]
+
+YEAR = 2023
+# The provincial government sits in 青羊区 (510105); marking every Chengdu county as "capital" would put the
+# capitol landmark on 20 city tiles at once.
+CAPITAL_CODE = "510105"
+
+
+def _research_counties():
+    """The researched county table, keyed by 6-digit code."""
+    data = sc_common.load_research("counties")
+    rows = data.get("counties") or {}
+    out = {}
+    for code, row in rows.items():
+        if isinstance(row, dict):
+            out[str(code)] = row
+    return out
+
+
+def _sector_va(row):
+    """Three-sector value added (亿元) as a dict, with the total for shares."""
+    va = {}
+    for key, field in (("primary", "value_add_primary_yi"), ("secondary", "value_add_secondary_yi"), ("tertiary", "value_add_tertiary_yi")):
+        v = row.get(field)
+        if v is not None:
+            va[key] = float(v)
+    if va:
+        va["_total"] = sum(va.values())
+    return va
+
+
+def _employment_sector(row):
+    """Employment by sector (万人 → 人), when published."""
+    raw = row.get("employment_by_sector") or {}
+    out = {}
+    for key, names in (
+        ("primary", ("第一产业", "primary")),
+        ("secondary", ("第二产业", "secondary")),
+        ("tertiary", ("第三产业", "tertiary")),
+    ):
+        v = None
+        for n in names:
+            if raw.get(n) is not None:
+                v = float(raw[n])
+                break
+        if v is not None:
+            out[key] = v * 10000.0
+    return out
+
+
+def build() -> None:
+    w = world()
+    g = grid(w)
+    proj = projection(w)
+    bounds = load_interim("datav_boundaries")
+    counties_research = _research_counties()
+    pref_research = sc_common.load_research("prefectures").get("prefectures", {})
+    cells_of = county_cells(w)
+    county_codes = w["county_codes"]
+    prefecture_codes = w["prefecture_codes"]
+    pref_index_of = {c: i for i, c in enumerate(prefecture_codes)}
+    county_pref = w["county_prefecture"]
+
+    cities = []
+    for code in county_codes:
+        row = counties_research.get(code, {})
+        name = w["county_names"].get(code, code)
+        pref_code = county_pref.get(code)
+        pref_name = w["prefecture_names"].get(pref_code, "")
+        center = None
+        for feat in bounds["counties"].values():
+            if feat["code"] == code:
+                center = feat.get("center")
+                break
+        if center:
+            lon, lat = float(center[0]), float(center[1])
+        else:
+            lon, lat = 104.0, 30.5
+        x, y = proj(lon, lat)
+        cell = land_cell_for(g, w, lon, lat)
+        my_cells = cells_of.get(county_codes.index(code), [])
+
+        pop = row.get("pop_latest")
+        pop_year = row.get("pop_year")
+        if pop is None:
+            pop = row.get("pop_2020")
+            pop_year = 2020
+        gdp_yi = row.get("gdp_yi")
+        gdp_year = row.get("gdp_year")
+        va = _sector_va(row)
+        emp_sector = _employment_sector(row)
+        employed = row.get("employed")
+        if employed is None and row.get("employment_10k"):
+            employed = float(row["employment_10k"]) * 10000.0
+        gdp = float(gdp_yi) * 1e8 if gdp_yi is not None else None
+        gdp_pc = (gdp / pop) if (gdp and pop) else None
+        tourism_pc = None
+        if row.get("tourism_revenue_yi") and pop:
+            tourism_pc = float(row["tourism_revenue_yi"]) * 1e8 / pop
+        derived = sc_common.derive_jobs(pop, employed, emp_sector, va, tourism_pc, row.get("universities_count"), gdp_pc)
+        jobs = {k: int(round(v)) for k, v in derived["jobs"].items()}
+        yields = sc_common.yields_from_jobs(jobs, gdp)
+
+        cities.append({
+            "id": code,
+            "name": name,
+            "full": f"{name}（{pref_name}）",
+            "states": [w["prefecture_names"].get(pref_code, "")],
+            "metro": False,
+            "capital": code == CAPITAL_CODE,
+            "x": round(x, 2),
+            "y": round(y, 2),
+            "cell": cell,
+            "population": int(pop) if pop else None,
+            "employed": int(employed) if employed else (int(round(sum(jobs.values())))),
+            "yields": yields,
+            "jobs": jobs,
+            "median_income": row.get("income_yuan") or row.get("per_capita_income_yuan"),
+            "median_rent": row.get("rent_yuan"),
+            "home_value": row.get("home_value_yuan"),
+            "unemployment": row.get("unemployment_rate"),
+            "rent_burden": row.get("rent_burden"),
+            "gdp": int(gdp) if gdp else None,
+            "gdp_year": gdp_year or (YEAR if gdp else None),
+            "gdp_by_industry": _gdp_by_industry(va),
+            "gdp_undisclosed": None,
+            "gdp_estimated": ["agriculture", "manufacturing", "construction", "mining"] if gdp else None,
+            "growth": _growth(_pop_series(row)),
+            "growth_years": [2020, int(row.get("pop_year") or YEAR)] if _pop_series(row) and len(_pop_series(row)) > 1 else None,
+            "counties": [code],
+            "footprint": sorted(my_cells),
+            "pop_series": _pop_series(row),
+            "urban_rate": row.get("urban_rate"),
+            "tourism_revenue_yi": row.get("tourism_revenue_yi"),
+            "grain_10k_t": row.get("grain_10k_t"),
+            "ranks": {},
+            "peers": [],
+        })
+
+    # ranks and peers
+    cities.sort(key=lambda c: -(c["population"] or 0))
+    def rank_of(key, reverse=True):
+        values = [(c[key], c["id"]) for c in cities if c.get(key) is not None]
+        values.sort(key=lambda t: (-t[0] if reverse else t[0], -(c_pop[t[1]]) if False else 0))
+        out = {}
+        for i, (v, cid) in enumerate(values):
+            out[cid] = i + 1
+        return out
+
+    def c_pop(cid):
+        for c in cities:
+            if c["id"] == cid:
+                return c["population"] or 0
+        return 0
+
+    ranks = {
+        "population": rank_of("population"),
+        "gdp": rank_of("gdp"),
+        "gdp_per_capita": {},
+        "growth": {},
+        "food": rank_of("yields.food"),
+    }
+    for c in cities:
+        if c["population"] and c["gdp"]:
+            ranks["gdp_per_capita"][c["id"]] = 0
+    gpc = sorted((c["gdp"] / c["population"], c["id"]) for c in cities if c["population"] and c["gdp"])
+    for i, (_, cid) in enumerate(gpc):
+        ranks["gdp_per_capita"][cid] = i + 1
+    for key in ("food", "production", "gold", "science", "culture"):
+        vals = sorted(((c["yields"].get(key), c["id"]) for c in cities if c["yields"].get(key) is not None), key=lambda t: (-(t[0] or 0), t[1]))
+        ranks[key] = {cid: i + 1 for i, (_, cid) in enumerate(vals)}
+    for c in cities:
+        c["ranks"] = {k: ranks.get(k, {}).get(c["id"]) for k in ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")}
+
+    pops = sorted((c["population"] or 0, c["id"]) for c in cities)
+    for c in cities:
+        p = c["population"] or 1
+        scored = sorted(((abs(math.log(p / max(q, 1))), cid) for q, cid in pops if cid != c["id"]))
+        c["peers"] = [cid for _, cid in scored[:5]]
+
+    write_web("cities.json", cities)
+    save_interim("_cities", {"cities": cities, "year": YEAR})
+
+
+def _growth(series):
+    """Population change between the first and last year of the series (None if either is missing)."""
+    if not series or len(series) < 2:
+        return None
+    years = sorted(int(y) for y in series)
+    first, last = series[str(years[0])], series[str(years[-1])]
+    if not first:
+        return None
+    return round(last / first - 1, 4)
+
+
+def _pop_series(row):
+    series = {}
+    if row.get("pop_2020"):
+        series["2020"] = int(row["pop_2020"])
+    if row.get("pop_latest"):
+        series[str(row.get("pop_year") or YEAR)] = int(row["pop_latest"])
+    return series or None
+
+
+def _gdp_by_industry(va):
+    """Three-sector value added (亿元) mapped onto the app's industry keys, in 元.
+
+    The secondary sector is split with the province's mining/manufacturing/
+    construction mix and the tertiary sector with its service mix, both
+    normalised to the published sector total (see the Almanac rule).
+    """
+    if not va:
+        return None
+    out = {}
+    if va.get("primary") is not None:
+        out["agriculture"] = va["primary"] * 1e8
+    if va.get("secondary") is not None:
+        for key, share in sc_common.SECONDARY_MIX.items():
+            out[key] = va["secondary"] * 1e8 * share
+    if va.get("tertiary") is not None:
+        mix = sc_common.TERTIARY_MIX
+        scale = sum(mix.values()) or 1.0
+        for key, share in sc_common.TERTIARY_MIX.items():
+            out[key] = va["tertiary"] * 1e8 * share / scale
+    return {k: int(round(v)) for k, v in out.items() if v} or None

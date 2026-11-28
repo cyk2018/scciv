@@ -1,0 +1,10 @@
+[project]
+name = "scciv"
+version = "1.0.0"
+description = "四川文明：把四川省画成 4X 策略地图"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.uv]
+package = false

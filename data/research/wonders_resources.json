@@ -1,0 +1,2992 @@
+{
+  "vintage": "截至2026-11-27编制；旅游、航空、港口多为2025年度，统计年鉴表多为2024年度；在运水电站装机与设计发电量取债券募集说明书（2025—2026年披露），规划项目为四川省“十四五”规划口径。",
+  "notes": "所有数值均附已打开来源URL。来源没有逐景区、逐学校、逐矿山或逐厂数据时，不以推算值补齐。矿产条目中标明“省级聚合”的值为全省产量或保有资源量，不能误读为单矿山数据。水电条目分两层：在运站取债券募集说明书／三峡集团项目页，规划项目取《四川省“十四五”能源发展规划》；规划中的“加快建设”“核准开工”不表示已投运，状态在status与note中明确。在运站凡来源未直接写明站址的，city/county留空，不按站名推定；光伏、风电条目同样处理。在运水电合计约77001MW含金沙江四座界河电站全部装机，其中部分机组在云南侧，不等于四川境内装机。设计多年平均发电量（design_annual_generation）与实际发电量（annual_generation）分列，不混用。四川省无在运核电站，resources.nuclear为空数组；核安全监管资料未列出可归属四川的在运核电厂，故不将其他核技术设施编码为核电。大学类目没有可核验的四川逐校R&D经费排名：现有逐校值仅四川大学“到校科研总经费”，与R&D经费内部支出口径不同；市（州）值为“普通高等学校合计”，不是单校。煤电逐厂MW未取得可核验来源，coal_plant为空。光伏、风电条目混用“已投产／控股装机／规划装机”，务必按unit与note区分，不直接相加。桥梁／隧道长度、黄龙／稻城亚丁／碧峰峡2025年客流未取得可打开来源，未纳入。都江堰市2025年公报链接为第三方镜像。",
+  "sources": {
+    "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml": {
+      "title": "2025年四川省国民经济和社会发展统计公报",
+      "publisher": "四川省统计局、国家统计局四川调查总队",
+      "retrieved": "2026-11-27",
+      "note": "2025年全省生产、港口、高速、文化遗产及旅游等年度统计。"
+    },
+    "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg": {
+      "title": "《四川统计年鉴2025》表7-7主要矿产资源量",
+      "publisher": "四川省统计局",
+      "retrieved": "2026-11-27",
+      "note": "表内为2024年保有资源量。"
+    },
+    "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/16-01.jpg": {
+      "title": "《四川统计年鉴2025》表16-1交通运输业情况",
+      "publisher": "四川省统计局",
+      "retrieved": "2026-11-27",
+      "note": "表内为2024年民航等运输统计。"
+    },
+    "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg": {
+      "title": "《四川统计年鉴2025》表20-25高等学校科技活动情况",
+      "publisher": "四川省统计局",
+      "retrieved": "2026-11-27",
+      "note": "表内为2024年各市（州）普通高等学校科技经费内部支出，单位万元。"
+    },
+    "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/14-20.jpg": {
+      "title": "《四川统计年鉴2025》表14-20规模以上工业企业主要产品产量",
+      "publisher": "四川省统计局",
+      "retrieved": "2026-11-27",
+      "note": "表内为2024年原盐、天然气及发电量等。"
+    },
+    "https://www.leshan.gov.cn/lsswszf/tjgb/92337852/790381612027973.html": {
+      "title": "2025年乐山市国民经济和社会发展统计公报",
+      "publisher": "乐山市人民政府",
+      "retrieved": "2026-11-27",
+      "note": "峨眉山、乐山大佛景区2025年接待量及门票收入。"
+    },
+    "http://www.jzg.gov.cn/jzgrmzf/c100087/202605/3d12d4f73d734e088e991db6b4374101.shtml": {
+      "title": "2025年九寨沟县国民经济和社会发展统计公报",
+      "publisher": "九寨沟县人民政府",
+      "retrieved": "2026-11-27",
+      "note": "九寨沟景区2025年接待人数及县域旅游统计。"
+    },
+    "https://www.abazhou.gov.cn/abazhou/c107044/202604/caf8d24b37674ff1986f161fb4a1fc3c.shtml": {
+      "title": "2025年阿坝州国民经济和社会发展统计公报",
+      "publisher": "阿坝藏族羌族自治州人民政府",
+      "retrieved": "2026-11-27",
+      "note": "阿坝州游客接待量与A级景区接待量。"
+    },
+    "https://tjgb.hongheiku.com/wp-content/uploads/2026/05/1778938117-15047750778775142402025%E5%B9%B4%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf": {
+      "title": "2025年都江堰市国民经济和社会发展统计公报",
+      "publisher": "都江堰市人民政府（第三方网页镜像）",
+      "retrieved": "2026-11-27",
+      "note": "都江堰市A级景区及青城山—都江堰景区游客量；保留镜像属性的限制说明。"
+    },
+    "https://4g.scdaily.cn/wap/scrb/20260724/1085294.html": {
+      "title": "三星堆博物馆新馆2025年接待608万人次",
+      "publisher": "四川日报",
+      "retrieved": "2026-11-27",
+      "note": "报道同时给出四川全省博物馆2025年接待量。"
+    },
+    "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf": {
+      "title": "2025年1—12月全国港口货物、集装箱吞吐量",
+      "publisher": "交通运输部",
+      "retrieved": "2026-11-27",
+      "note": "四川、泸州、宜宾2025年度港口货物、外贸货物和集装箱吞吐量。"
+    },
+    "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx": {
+      "title": "2025年全国民用运输机场吞吐量排名",
+      "publisher": "中国民用航空局",
+      "retrieved": "2026-11-27",
+      "note": "机场层面2025年度旅客、货邮和起降架次统计工作簿。"
+    },
+    "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf": {
+      "title": "四川省“十四五”能源发展规划",
+      "publisher": "四川省人民政府",
+      "retrieved": "2026-11-27",
+      "note": "常规水电、抽水蓄能、风电、光伏和气电重点项目及装机规模。"
+    },
+    "https://static.cdsb.com/micropub/Articles/202610/f5db9d25510f98a121bc88ced1d23d81.html": {
+      "title": "2025年四川全社会研究与试验发展（R&D）经费",
+      "publisher": "成都商报客户端（引四川省统计局发布）",
+      "retrieved": "2026-11-27",
+      "note": "四川高等学校R&D经费130.3亿元及全社会R&D统计。"
+    },
+    "https://www.scu.edu.cn/kxyj/kxyjgk.htm": {
+      "title": "四川大学科研机构概况",
+      "publisher": "四川大学",
+      "retrieved": "2026-11-27",
+      "note": "学校公布的2025年到校科研总经费42.3亿元。"
+    },
+    "https://www.scu.edu.cn/xxgk/xxjj.htm": {
+      "title": "四川大学学校简介",
+      "publisher": "四川大学",
+      "retrieved": "2026-11-27",
+      "note": "全日制本科生、硕博士研究生在校规模。"
+    },
+    "https://www.uestc.edu.cn/xxgk/xxjj.htm": {
+      "title": "电子科技大学学校简介",
+      "publisher": "电子科技大学",
+      "retrieved": "2026-11-27",
+      "note": "在读本硕博学生4.4万余人；未给出可比的逐校R&D经费。"
+    },
+    "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/kxjsxxs/gdxxkjtjzl/202512/W020251211434218702055.pdf": {
+      "title": "2024年高等学校科技统计资料汇编",
+      "publisher": "中华人民共和国教育部",
+      "retrieved": "2026-11-27",
+      "note": "表10含2023年四川高校R&D经费支出、内部支出及拨入经费合计。"
+    },
+    "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-28/600979_20260428_LACM.pdf": {
+      "title": "四川广安爱众股份有限公司2025年年度报告",
+      "publisher": "四川广安爱众股份有限公司",
+      "retrieved": "2026-11-27",
+      "note": "在役水电、投运分布式光伏和发电量数据。"
+    },
+    "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF": {
+      "title": "中国长江电力股份有限公司2025年发电量完成情况公告",
+      "publisher": "中国长江电力股份有限公司",
+      "retrieved": "2026-11-27",
+      "note": "2025年乌东德、白鹤滩、溪洛渡、向家坝等六座梯级电站发电量；与三峡集团募集说明书表4-12互证。"
+    },
+    "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf": {
+      "title": "雅砻江流域水电开发有限公司2026年面向专业投资者公开发行碳中和绿色公司债券（第一期）募集说明书",
+      "publisher": "雅砻江流域水电开发有限公司（上海证券交易所披露）",
+      "retrieved": "2026-11-27",
+      "note": "第55—56页列7座已投产水电站装机容量与设计多年平均发电量；第56页载2025年6月末水电装机1920万千瓦。"
+    },
+    "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf": {
+      "title": "国能大渡河流域水电开发有限公司2025年面向专业投资者公开发行科技创新绿色公司债券（第二期）募集说明书",
+      "publisher": "国能大渡河流域水电开发有限公司（上海证券交易所披露）",
+      "retrieved": "2026-11-27",
+      "note": "第63—70页列9座在运水电站装机、设计发电量与投产时间；第70—71页列在建项目及位置。"
+    },
+    "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf": {
+      "title": "中国长江三峡集团有限公司2026年面向专业投资者公开发行科技创新可续期公司债券（第一期）募集说明书",
+      "publisher": "中国长江三峡集团有限公司（上海证券交易所披露）",
+      "retrieved": "2026-11-27",
+      "note": "表4-12列溪洛渡、向家坝、乌东德、白鹤滩装机容量与2025年发电量；正文载各站投产时间。"
+    },
+    "https://www.ctgpc.com.cn/jsglj/jpgc71/xldsdz36/index.html": {
+      "title": "溪洛渡水电站",
+      "publisher": "中国长江三峡集团有限公司",
+      "retrieved": "2026-11-27",
+      "note": "总装机1386万千瓦，2014年6月全部机组投产发电。"
+    },
+    "https://www.ctgpc.com.cn/jsglj/jpgc71/xjbsdz9/index.html": {
+      "title": "向家坝水电站",
+      "publisher": "中国长江三峡集团有限公司",
+      "retrieved": "2026-11-27",
+      "note": "最大容量6400MW，2014年7月全部机组投产发电。"
+    },
+    "https://www.saac.gov.cn/daj/jsxm/202101/843bcf7ec38d4e1c934c1f59e630e799.shtml": {
+      "title": "金沙江溪洛渡水电站工程项目档案通过国家档案局验收",
+      "publisher": "国家档案局",
+      "retrieved": "2026-11-27",
+      "note": "载明溪洛渡水电站位于四川省雷波县和云南省永善县交界处。"
+    },
+    "https://www.ctgpc.com.cn/jsglj/fileDir/resource/cms/article/363502/411020/2019060310463369068.pdf": {
+      "title": "金沙江向家坝水电站蓄水阶段水土保持设施验收鉴定书",
+      "publisher": "中国长江三峡集团有限公司",
+      "retrieved": "2026-11-27",
+      "note": "载明向家坝位于四川省宜宾市宜宾县和云南省昭通市水富县交界；总装机6400MW，多年平均年发电量约308.8亿千瓦时。"
+    },
+    "https://www.nea.gov.cn/2021-06/16/c_1310011174.htm": {
+      "title": "乌东德水电站全部机组投产发电",
+      "publisher": "国家能源局（转载新华社）",
+      "retrieved": "2026-11-27",
+      "note": "载明乌东德水电站位于云南省昆明市禄劝县和四川省凉山州会东县交界的金沙江河道上，总装机1020万千瓦。"
+    },
+    "https://www.nea.gov.cn/2022-12/30/c_1310687320.htm": {
+      "title": "监管和服务并重 云南能源监管办推动白鹤滩水电站全容量投产",
+      "publisher": "国家能源局",
+      "retrieved": "2026-11-27",
+      "note": "载明白鹤滩电站位于四川省凉山州宁南县和云南省昭通市巧家县境内。"
+    },
+    "https://www.forestry.gov.cn/c/www/lcdt/660153.jhtml": {
+      "title": "世界遗产如何实现保护发展并举？",
+      "publisher": "国家林业和草原局（来源：中国绿色时报）",
+      "retrieved": "2026-11-27",
+      "note": "四川省林草局发布会口径：3处世界自然遗产（黄龙、九寨沟、四川大熊猫栖息地）、1处世界自然与文化双遗产（峨眉山—乐山大佛）。"
+    }
+  },
+  "wonders": {
+    "scenic": [
+      {
+        "name": "峨眉山景区",
+        "city": "乐山市",
+        "county": "峨眉山市",
+        "value": 674.67,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "5A级旅游景区；2025年购票游客501.28万人次，门票收入4.24亿元。value取全年接待游客。",
+        "_sources": [
+          "https://www.leshan.gov.cn/lsswszf/tjgb/92337852/790381612027973.html"
+        ],
+        "category": "5A级景区／世界文化与自然遗产组成地",
+        "ticket_revenue": 4.24,
+        "ticket_revenue_unit": "亿元"
+      },
+      {
+        "name": "乐山大佛景区",
+        "city": "乐山市",
+        "county": "市中区",
+        "value": 810.66,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "5A级旅游景区；2025年购票游客647.97万人次，门票收入3.57亿元（游山1.98亿元、游江1.59亿元）。",
+        "_sources": [
+          "https://www.leshan.gov.cn/lsswszf/tjgb/92337852/790381612027973.html"
+        ],
+        "category": "5A级景区／世界文化与自然遗产组成地",
+        "ticket_revenue": 3.57,
+        "ticket_revenue_unit": "亿元"
+      },
+      {
+        "name": "九寨沟景区",
+        "city": "阿坝藏族羌族自治州",
+        "county": "九寨沟县",
+        "value": 744.24,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "5A级旅游景区、世界自然遗产地；县统计公报发布的景区全年接待量。",
+        "_sources": [
+          "http://www.jzg.gov.cn/jzgrmzf/c100087/202605/3d12d4f73d734e088e991db6b4374101.shtml"
+        ],
+        "category": "5A级景区／世界自然遗产"
+      },
+      {
+        "name": "青城山—都江堰景区",
+        "city": "成都市",
+        "county": "都江堰市",
+        "value": 1009.71,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "5A级旅游景区；都江堰市公报在“青—都景区”口径下公布。来源为公报第三方镜像，已保留限制说明。",
+        "_sources": [
+          "https://tjgb.hongheiku.com/wp-content/uploads/2026/05/1778938117-15047750778775142402025%E5%B9%B4%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf"
+        ],
+        "category": "5A级景区／世界文化遗产组成地"
+      },
+      {
+        "name": "都江堰市A级景区群",
+        "city": "成都市",
+        "county": "都江堰市",
+        "value": 1939.35,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "城市范围4处A级景区合计，含1处5A级景区；为有官方公报口径、但非单一景区的补充场景点。",
+        "_sources": [
+          "https://tjgb.hongheiku.com/wp-content/uploads/2026/05/1778938117-15047750778775142402025%E5%B9%B4%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf"
+        ],
+        "category": "A级景区聚合"
+      },
+      {
+        "name": "阿坝州A级景区群",
+        "city": "阿坝藏族羌族自治州",
+        "county": null,
+        "value": 4361.84,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "州域A级景区接待量，占全州游客7220万人次的60.4%；为州级聚合景观资源，非单一景区。",
+        "_sources": [
+          "https://www.abazhou.gov.cn/abazhou/c107044/202604/caf8d24b37674ff1986f161fb4a1fc3c.shtml"
+        ],
+        "category": "A级景区聚合"
+      }
+    ],
+    "heritage": [
+      {
+        "name": "三星堆博物馆新馆",
+        "city": "德阳市",
+        "county": "广汉市",
+        "value": 608.0,
+        "unit": "万人次（年接待观众）",
+        "year": 2025,
+        "note": "四川日报公布的新馆2025年接待观众数。",
+        "_sources": [
+          "https://4g.scdaily.cn/wap/scrb/20260724/1085294.html"
+        ],
+        "category": "博物馆／全国重点文物保护单位相关遗址展示"
+      },
+      {
+        "name": "乐山大佛世界遗产地",
+        "city": "乐山市",
+        "county": "市中区",
+        "value": 810.66,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "以乐山大佛景区2025年接待量作遗产地可量化值；与景观条目重复是因为地图可按不同图层呈现。",
+        "_sources": [
+          "https://www.leshan.gov.cn/lsswszf/tjgb/92337852/790381612027973.html"
+        ],
+        "category": "世界文化与自然遗产组成地"
+      },
+      {
+        "name": "都江堰世界文化遗产地",
+        "city": "成都市",
+        "county": "都江堰市",
+        "value": 1009.71,
+        "unit": "万人次（年接待游客）",
+        "year": 2025,
+        "note": "以青城山—都江堰景区“青—都景区”口径作可量化值；非都江堰水利工程单独客流。",
+        "_sources": [
+          "https://tjgb.hongheiku.com/wp-content/uploads/2026/05/1778938117-15047750778775142402025%E5%B9%B4%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf"
+        ],
+        "category": "世界文化遗产组成地"
+      },
+      {
+        "name": "四川全国重点文物保护单位",
+        "city": "四川省",
+        "county": null,
+        "value": 262,
+        "unit": "处",
+        "year": 2025,
+        "note": "年末全省全国重点文物保护单位数量。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "全国重点文物保护单位（省级总量）"
+      },
+      {
+        "name": "四川世界文化遗产",
+        "city": "四川省",
+        "county": null,
+        "value": 1,
+        "unit": "处",
+        "year": 2025,
+        "note": "年末全省世界文化遗产数量。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "世界文化遗产（省级总量）"
+      },
+      {
+        "name": "四川世界文化和自然遗产",
+        "city": "四川省",
+        "county": null,
+        "value": 1,
+        "unit": "处",
+        "year": 2025,
+        "note": "年末全省世界文化和自然遗产数量；即峨眉山—乐山大佛双遗产。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+          "https://www.forestry.gov.cn/c/www/lcdt/660153.jhtml"
+        ],
+        "category": "世界文化和自然遗产（省级总量）"
+      },
+      {
+        "name": "四川世界自然遗产",
+        "city": "四川省",
+        "county": null,
+        "value": 3,
+        "unit": "处",
+        "year": 2026,
+        "note": "四川省林草局在2026年2月国家林草局新闻发布会上的口径：黄龙、九寨沟、四川大熊猫栖息地共3处世界自然遗产。",
+        "_sources": [
+          "https://www.forestry.gov.cn/c/www/lcdt/660153.jhtml"
+        ],
+        "category": "世界自然遗产（省级总量）"
+      },
+      {
+        "name": "四川世界遗产合计",
+        "city": "四川省",
+        "county": null,
+        "value": 4,
+        "unit": "处",
+        "year": 2026,
+        "note": "3处世界自然遗产＋1处世界文化与自然双遗产，合计4处；由四川省林草局同一发布口径相加，非另设名录。",
+        "_sources": [
+          "https://www.forestry.gov.cn/c/www/lcdt/660153.jhtml"
+        ],
+        "category": "世界遗产（省级总量）"
+      },
+      {
+        "name": "四川国家级非物质文化遗产名录",
+        "city": "四川省",
+        "county": null,
+        "value": 153,
+        "unit": "项",
+        "year": 2025,
+        "note": "年末列入国家级非物质文化遗产名录项目数。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "国家级非物质文化遗产（省级总量）"
+      },
+      {
+        "name": "四川省级非物质文化遗产名录",
+        "city": "四川省",
+        "county": null,
+        "value": 1241,
+        "unit": "项",
+        "year": 2025,
+        "note": "年末列入省级非物质文化遗产名录项目数。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "省级非物质文化遗产（省级总量）"
+      },
+      {
+        "name": "四川省级文物保护单位",
+        "city": "四川省",
+        "county": null,
+        "value": 1214,
+        "unit": "处",
+        "year": 2025,
+        "note": "年末省级文物保护单位数量。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "省级文物保护单位（省级总量）"
+      },
+      {
+        "name": "四川国有博物馆",
+        "city": "四川省",
+        "county": null,
+        "value": 275,
+        "unit": "个",
+        "year": 2025,
+        "note": "年末国有博物馆数量；全省博物馆2025年接待观众1.06亿人次。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+          "https://4g.scdaily.cn/wap/scrb/20260724/1085294.html"
+        ],
+        "category": "博物馆（省级总量）",
+        "annual_visitors": 1.06,
+        "annual_visitors_unit": "亿人次"
+      }
+    ],
+    "universities": [
+      {
+        "name": "成都市普通高等学校合计",
+        "city": "成都市",
+        "county": "市（州）域合计",
+        "value": 95.1108,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "自贡市普通高等学校合计",
+        "city": "自贡市",
+        "county": "市（州）域合计",
+        "value": 1.9424,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "攀枝花市普通高等学校合计",
+        "city": "攀枝花市",
+        "county": "市（州）域合计",
+        "value": 0.8767,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "泸州市普通高等学校合计",
+        "city": "泸州市",
+        "county": "市（州）域合计",
+        "value": 3.3173,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "德阳市普通高等学校合计",
+        "city": "德阳市",
+        "county": "市（州）域合计",
+        "value": 1.6994,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "绵阳市普通高等学校合计",
+        "city": "绵阳市",
+        "county": "市（州）域合计",
+        "value": 4.1758,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "广元市普通高等学校合计",
+        "city": "广元市",
+        "county": "市（州）域合计",
+        "value": 0.0626,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "遂宁市普通高等学校合计",
+        "city": "遂宁市",
+        "county": "市（州）域合计",
+        "value": 0.051,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "内江市普通高等学校合计",
+        "city": "内江市",
+        "county": "市（州）域合计",
+        "value": 1.01,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "乐山市普通高等学校合计",
+        "city": "乐山市",
+        "county": "市（州）域合计",
+        "value": 0.8994,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "南充市普通高等学校合计",
+        "city": "南充市",
+        "county": "市（州）域合计",
+        "value": 5.4906,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "眉山市普通高等学校合计",
+        "city": "眉山市",
+        "county": "市（州）域合计",
+        "value": 0.1588,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "宜宾市普通高等学校合计",
+        "city": "宜宾市",
+        "county": "市（州）域合计",
+        "value": 1.9235,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "广安市普通高等学校合计",
+        "city": "广安市",
+        "county": "市（州）域合计",
+        "value": 0.1041,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "达州市普通高等学校合计",
+        "city": "达州市",
+        "county": "市（州）域合计",
+        "value": 1.0962,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "雅安市普通高等学校合计",
+        "city": "雅安市",
+        "county": "市（州）域合计",
+        "value": 4.6568,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "巴中市普通高等学校合计",
+        "city": "巴中市",
+        "county": "市（州）域合计",
+        "value": 0.0088,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "资阳市普通高等学校合计",
+        "city": "资阳市",
+        "county": "市（州）域合计",
+        "value": 0.0272,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "阿坝州普通高等学校合计",
+        "city": "阿坝藏族羌族自治州",
+        "county": "市（州）域合计",
+        "value": 0.257,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "甘孜州普通高等学校合计",
+        "city": "甘孜藏族自治州",
+        "county": "市（州）域合计",
+        "value": 0.222,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "凉山州普通高等学校合计",
+        "city": "凉山彝族自治州",
+        "county": "市（州）域合计",
+        "value": 1.0205,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》按市（州）“普通高等学校合计”发布；不是单所大学，不能等同于学校排名。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研集群"
+      },
+      {
+        "name": "四川大学",
+        "city": "成都市",
+        "county": "武侯区等校区",
+        "value": 42.3,
+        "unit": "亿元（到校科研总经费）",
+        "year": 2025,
+        "note": "学校公布的到校科研总经费；全日制本科生3.8万余人、硕博士3.3万余人。该指标与统计年鉴R&D内部支出定义不完全相同，不与后者混排为严格排名。",
+        "_sources": [
+          "https://www.scu.edu.cn/kxyj/kxyjgk.htm",
+          "https://www.scu.edu.cn/xxgk/xxjj.htm"
+        ],
+        "category": "大学（逐校公开经费）",
+        "undergraduate_students": 3.8,
+        "graduate_students": 3.3,
+        "students_unit": "万人"
+      },
+      {
+        "name": "电子科技大学",
+        "city": "成都市",
+        "county": "成华区等校区",
+        "value": 4.4,
+        "unit": "万人（在读本硕博）",
+        "year": 2025,
+        "note": "学校简介只公开在读本硕博4.4万余人，未提供可与本表比较的逐校R&D经费；此条为知识地标补充，不能用于R&D经费排序。",
+        "_sources": [
+          "https://www.uestc.edu.cn/xxgk/xxjj.htm"
+        ],
+        "category": "大学（学生规模补充）"
+      },
+      {
+        "name": "四川高等学校科研经费内部支出（全省）",
+        "city": "四川省",
+        "county": null,
+        "value": 124.1107,
+        "unit": "亿元（R&D经费内部支出）",
+        "year": 2024,
+        "note": "统计年鉴表20-25合计1241107万元；市（州）项相加的省级合计。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/20-25.jpg"
+        ],
+        "category": "高等学校科研（全省合计）"
+      },
+      {
+        "name": "四川高等学校R&D经费（全省）",
+        "city": "四川省",
+        "county": null,
+        "value": 130.3,
+        "unit": "亿元（R&D经费）",
+        "year": 2025,
+        "note": "四川2025年高等学校R&D经费，较上年增长5.0%；与统计年鉴内部支出统计口径不同。",
+        "_sources": [
+          "https://static.cdsb.com/micropub/Articles/202610/f5db9d25510f98a121bc88ced1d23d81.html"
+        ],
+        "category": "高等学校科研（全省合计）"
+      },
+      {
+        "name": "四川高校R&D经费支出（教育部汇编）",
+        "city": "四川省",
+        "county": null,
+        "value": 150.13531,
+        "unit": "亿元（R&D经费支出）",
+        "year": 2023,
+        "note": "教育部《2024年高等学校科技统计资料汇编》表10：四川高校120所、R&D经费支出15013531千元。统计年份及口径不同于省统计年鉴。",
+        "_sources": [
+          "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/kxjsxxs/gdxxkjtjzl/202512/W020251211434218702055.pdf"
+        ],
+        "category": "高等学校科研（全省合计）",
+        "institution_count": 120
+      }
+    ],
+    "hydro": [
+      {
+        "name": "白鹤滩水电站",
+        "city": "凉山彝族自治州",
+        "county": "宁南县",
+        "value": 16000,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "核定装机1600万千瓦，2022年全部机组投产；坝址位于四川省宁南县与云南省巧家县境内。2025年实际发电量601.04亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.nea.gov.cn/2022-12/30/c_1310687320.htm"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 601.04,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "溪洛渡水电站",
+        "city": "凉山彝族自治州",
+        "county": "雷波县",
+        "value": 13860,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "18台×77万千瓦，世界第四大水电站，2014年6月全部投产；位于四川省雷波县与云南省永善县交界。2025年实际发电量613.56亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.ctgpc.com.cn/jsglj/jpgc71/xldsdz36/index.html",
+          "https://www.saac.gov.cn/daj/jsxm/202101/843bcf7ec38d4e1c934c1f59e630e799.shtml"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 613.56,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "乌东德水电站",
+        "city": "凉山彝族自治州",
+        "county": "会东县",
+        "value": 10200,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "12台×85万千瓦，核定装机1020万千瓦，2021年6月全部投产；位于四川省会东县与云南省禄劝县交界的金沙江河道。2025年实际发电量369.18亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.nea.gov.cn/2021-06/16/c_1310011174.htm"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 369.18,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "向家坝水电站",
+        "city": "宜宾市",
+        "county": "宜宾县",
+        "value": 6400,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "左右岸各4台×80万千瓦，2014年7月全部投产；位于四川省宜宾县（今叙州区）与云南省水富县交界。2025年实际发电量337.21亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.ctgpc.com.cn/jsglj/jpgc71/xjbsdz9/index.html",
+          "https://www.ctgpc.com.cn/jsglj/fileDir/resource/cms/article/363502/411020/2019060310463369068.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 337.21,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "锦屏二级水电站",
+        "city": "凉山彝族自治州",
+        "county": "木里县、盐源县、冕宁县",
+        "value": 4800,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "8台×600MW，2014年11月全部投产；位于凉山州木里、盐源、冕宁三县交界。242.3亿千瓦时为设计多年平均发电量，非实际发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 242.3,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "锦屏一级水电站",
+        "city": "凉山彝族自治州",
+        "county": "盐源县、木里县",
+        "value": 3600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×600MW，305米世界第一高拱坝，2014年7月全部投产；位于凉山州盐源县和木里县境内。166.2亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 166.2,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "瀑布沟水电站",
+        "city": null,
+        "county": null,
+        "value": 3600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "总装机360万千瓦，2009年12月首台机组投产；大渡河干流第十七级、流域控制性水库。来源未直接写明站址，city/county留空。145.85亿千瓦时为多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 145.85,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "二滩水电站",
+        "city": null,
+        "county": null,
+        "value": 3300,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×550MW，1998年8月首台、1999年12月全部投产；雅砻江下游梯级。来源未写明站址，city/county留空。170亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 170,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "两河口水电站",
+        "city": null,
+        "county": null,
+        "value": 3000,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×500MW，295米砾石土心墙堆石坝，2022年3月全部投产；雅砻江中游龙头水库。来源未写明站址，city/county留空。110亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 110,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "大岗山水电站",
+        "city": null,
+        "county": null,
+        "value": 2600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×65万千瓦，2015年9月首台机组投产；210米混凝土双曲拱坝。来源未直接写明站址（仅项目公司注册于石棉县），故不据此填写city/county。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 114.5,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "官地水电站",
+        "city": null,
+        "county": null,
+        "value": 2400,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×600MW，2013年3月全部投产；雅砻江下游梯级。来源未写明站址，city/county留空。117.76亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 117.76,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "猴子岩水电站",
+        "city": "甘孜藏族自治州",
+        "county": "康定县",
+        "value": 1700,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×42.5万千瓦，2017年1月首台机组投产；位于甘孜州康定县（今康定市），部分库区在丹巴县和小金县。70.15亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 70.15,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "杨房沟水电站",
+        "city": null,
+        "county": null,
+        "value": 1500,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×375MW，2021年10月全部投产；雅砻江中游。来源未写明站址，city/county留空。68.6亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 68.6,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "龚嘴水电站",
+        "city": "乐山市",
+        "county": "沙湾区、峨边彝族自治县",
+        "value": 770,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "1971年底首台机组投产，1979年初全部建成；增容改造后总装机77万千瓦。位于乐山市沙湾区与峨边彝族自治县交界的大渡河上。34.18亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 34.18,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "枕头坝一级水电站",
+        "city": null,
+        "county": null,
+        "value": 720,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×18万千瓦，2015年12月全投；径流式电站。来源未写明站址，city/county留空。32.90亿千瓦时为可研多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.9,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "铜街子水电站",
+        "city": "乐山市",
+        "county": "沙湾区",
+        "value": 700,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台机组，1992年首台、1994年全部建成；大渡河干流最末级，龚嘴水库反调节电站。位于乐山市沙湾区境内。32.1亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.1,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "深溪沟水电站",
+        "city": null,
+        "county": null,
+        "value": 660,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×16.5万千瓦，2011年6月全部投产；瀑布沟反调节电站。来源未写明站址，city/county留空。32.4亿千瓦时为设计年发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.4,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "桐子林水电站",
+        "city": null,
+        "county": null,
+        "value": 600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×150MW，2016年3月全部投产；雅砻江水电基地最末一级。来源未写明站址，city/county留空。29.75亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 29.75,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "沙坪二级水电站",
+        "city": null,
+        "county": null,
+        "value": 348,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台灯泡贯流式机组，2019年5月全部投产。来源未写明站址，city/county留空。15.68亿千瓦时为设计年发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 15.68,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "吉牛水电站",
+        "city": "甘孜藏族自治州",
+        "county": "丹巴县",
+        "value": 243,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "2台×12万千瓦冲击式机组，2013年12月全部投产；位于甘孜州丹巴县革什扎河。11.83亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电能源工程（在运）",
+        "plant_type": "常规水电",
+        "river": "革什扎河",
+        "status": "在运",
+        "design_annual_generation": 11.83,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "四川省水电装机（全省）",
+        "city": "四川省",
+        "county": null,
+        "value": 89470,
+        "unit": "MW（水电装机）",
+        "year": 2021,
+        "note": "《四川省“十四五”能源发展规划》载明2021年水电装机8947万千瓦、居全国第一；为省级总量，不是单站。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电能源工程（省级总量）"
+      }
+    ],
+    "engineering": [
+      {
+        "name": "成都天府国际机场",
+        "city": "成都市",
+        "county": "简阳市",
+        "value": 5668.6738,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "成都双流国际机场",
+        "city": "成都市",
+        "county": "双流区",
+        "value": 3351.8945,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "绵阳南郊机场",
+        "city": "绵阳市",
+        "county": "涪城区",
+        "value": 328.6383,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "泸州云龙机场",
+        "city": "泸州市",
+        "county": "泸县",
+        "value": 238.2039,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "宜宾五粮液机场",
+        "city": "宜宾市",
+        "county": "翠屏区",
+        "value": 209.167,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "达州金垭机场",
+        "city": "达州市",
+        "county": "达川区",
+        "value": 114.3396,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "南充高坪机场",
+        "city": "南充市",
+        "county": "高坪区",
+        "value": 107.3038,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "西昌青山机场",
+        "city": "凉山彝族自治州",
+        "county": "西昌市",
+        "value": 95.5046,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "广元盘龙机场",
+        "city": "广元市",
+        "county": "利州区",
+        "value": 59.5464,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "巴中恩阳机场",
+        "city": "巴中市",
+        "county": "恩阳区",
+        "value": 56.3754,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "攀枝花保安营机场",
+        "city": "攀枝花市",
+        "county": "仁和区",
+        "value": 16.7476,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "甘孜格萨尔机场",
+        "city": "甘孜藏族自治州",
+        "county": "甘孜县",
+        "value": 5.3896,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "九寨黄龙机场",
+        "city": "阿坝藏族羌族自治州",
+        "county": "松潘县",
+        "value": 3.2011,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "阿坝红原机场",
+        "city": "阿坝藏族羌族自治州",
+        "county": "红原县",
+        "value": 2.8107,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "甘孜康定机场",
+        "city": "甘孜藏族自治州",
+        "county": "康定市",
+        "value": 0.643,
+        "unit": "万人次（旅客吞吐量）",
+        "year": 2025,
+        "note": "中国民航局2025年全国民用运输机场吞吐量排名表；原表单位为人次，已换算为万人次。",
+        "_sources": [
+          "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx"
+        ],
+        "category": "民用机场"
+      },
+      {
+        "name": "四川省高速公路网络",
+        "city": "四川省",
+        "county": null,
+        "value": 11000,
+        "unit": "公里（通车里程，下限）",
+        "year": 2025,
+        "note": "统计公报表述为“突破1.1万公里”；按发布的下限11000公里入值，不把“突破”误作精确里程。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "高速公路工程（省级总量）"
+      },
+      {
+        "name": "四川民航运输",
+        "city": "四川省",
+        "county": null,
+        "value": 7606,
+        "unit": "万人次（民航客运量）",
+        "year": 2024,
+        "note": "《四川统计年鉴2025》表16-1的省级民航客运量；与机场旅客吞吐量统计口径不同。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/16-01.jpg"
+        ],
+        "category": "航空运输工程（省级总量）"
+      }
+    ],
+    "ports": [
+      {
+        "name": "四川省港口货物吞吐量",
+        "city": "四川省",
+        "county": null,
+        "value": 5027,
+        "unit": "万吨",
+        "year": 2025,
+        "note": "交通运输部年度港口统计；为全省港口合计。",
+        "_sources": [
+          "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf"
+        ],
+        "category": "港口（省级合计）"
+      },
+      {
+        "name": "四川省港口集装箱吞吐量",
+        "city": "四川省",
+        "county": null,
+        "value": 41,
+        "unit": "万TEU",
+        "year": 2025,
+        "note": "交通运输部年度港口统计；为全省港口合计。",
+        "_sources": [
+          "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf"
+        ],
+        "category": "港口（省级合计）"
+      },
+      {
+        "name": "泸州港",
+        "city": "泸州市",
+        "county": null,
+        "value": 1009,
+        "unit": "万吨（货物吞吐量）",
+        "year": 2025,
+        "note": "交通运输部表列泸州港货物吞吐量；集装箱26万TEU。",
+        "_sources": [
+          "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf"
+        ],
+        "category": "内河港口",
+        "container_throughput": 26,
+        "container_unit": "万TEU"
+      },
+      {
+        "name": "宜宾港",
+        "city": "宜宾市",
+        "county": null,
+        "value": 1037,
+        "unit": "万吨（货物吞吐量）",
+        "year": 2025,
+        "note": "交通运输部表列宜宾港货物吞吐量；集装箱14万TEU。",
+        "_sources": [
+          "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf"
+        ],
+        "category": "内河港口",
+        "container_throughput": 14,
+        "container_unit": "万TEU"
+      }
+    ]
+  },
+  "resources": {
+    "hydro": [
+      {
+        "name": "白鹤滩水电站",
+        "city": "凉山彝族自治州",
+        "county": "宁南县",
+        "value": 16000,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "核定装机1600万千瓦，2022年全部机组投产；坝址位于四川省宁南县与云南省巧家县境内。2025年实际发电量601.04亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.nea.gov.cn/2022-12/30/c_1310687320.htm"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 601.04,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "溪洛渡水电站",
+        "city": "凉山彝族自治州",
+        "county": "雷波县",
+        "value": 13860,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "18台×77万千瓦，世界第四大水电站，2014年6月全部投产；位于四川省雷波县与云南省永善县交界。2025年实际发电量613.56亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.ctgpc.com.cn/jsglj/jpgc71/xldsdz36/index.html",
+          "https://www.saac.gov.cn/daj/jsxm/202101/843bcf7ec38d4e1c934c1f59e630e799.shtml"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 613.56,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "乌东德水电站",
+        "city": "凉山彝族自治州",
+        "county": "会东县",
+        "value": 10200,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "12台×85万千瓦，核定装机1020万千瓦，2021年6月全部投产；位于四川省会东县与云南省禄劝县交界的金沙江河道。2025年实际发电量369.18亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.nea.gov.cn/2021-06/16/c_1310011174.htm"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 369.18,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "向家坝水电站",
+        "city": "宜宾市",
+        "county": "宜宾县",
+        "value": 6400,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "左右岸各4台×80万千瓦，2014年7月全部投产；位于四川省宜宾县（今叙州区）与云南省水富县交界。2025年实际发电量337.21亿千瓦时。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-10-16/246139_20261016_UXR6.pdf",
+          "http://static.cninfo.com.cn/finalpage/2026-01-06/1224918156.PDF",
+          "https://www.ctgpc.com.cn/jsglj/jpgc71/xjbsdz9/index.html",
+          "https://www.ctgpc.com.cn/jsglj/fileDir/resource/cms/article/363502/411020/2019060310463369068.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "在运",
+        "annual_generation": 337.21,
+        "annual_generation_unit": "亿千瓦时",
+        "generation_year": 2025,
+        "generation_note": "实际发电量"
+      },
+      {
+        "name": "锦屏二级水电站",
+        "city": "凉山彝族自治州",
+        "county": "木里县、盐源县、冕宁县",
+        "value": 4800,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "8台×600MW，2014年11月全部投产；位于凉山州木里、盐源、冕宁三县交界。242.3亿千瓦时为设计多年平均发电量，非实际发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 242.3,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "锦屏一级水电站",
+        "city": "凉山彝族自治州",
+        "county": "盐源县、木里县",
+        "value": 3600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×600MW，305米世界第一高拱坝，2014年7月全部投产；位于凉山州盐源县和木里县境内。166.2亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 166.2,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "瀑布沟水电站",
+        "city": null,
+        "county": null,
+        "value": 3600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "总装机360万千瓦，2009年12月首台机组投产；大渡河干流第十七级、流域控制性水库。来源未直接写明站址，city/county留空。145.85亿千瓦时为多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 145.85,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "二滩水电站",
+        "city": null,
+        "county": null,
+        "value": 3300,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×550MW，1998年8月首台、1999年12月全部投产；雅砻江下游梯级。来源未写明站址，city/county留空。170亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 170,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "两河口水电站",
+        "city": null,
+        "county": null,
+        "value": 3000,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台×500MW，295米砾石土心墙堆石坝，2022年3月全部投产；雅砻江中游龙头水库。来源未写明站址，city/county留空。110亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 110,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "大岗山水电站",
+        "city": null,
+        "county": null,
+        "value": 2600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×65万千瓦，2015年9月首台机组投产；210米混凝土双曲拱坝。来源未直接写明站址（仅项目公司注册于石棉县），故不据此填写city/county。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 114.5,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "官地水电站",
+        "city": null,
+        "county": null,
+        "value": 2400,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×600MW，2013年3月全部投产；雅砻江下游梯级。来源未写明站址，city/county留空。117.76亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 117.76,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "猴子岩水电站",
+        "city": "甘孜藏族自治州",
+        "county": "康定县",
+        "value": 1700,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×42.5万千瓦，2017年1月首台机组投产；位于甘孜州康定县（今康定市），部分库区在丹巴县和小金县。70.15亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 70.15,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "杨房沟水电站",
+        "city": null,
+        "county": null,
+        "value": 1500,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×375MW，2021年10月全部投产；雅砻江中游。来源未写明站址，city/county留空。68.6亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 68.6,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "龚嘴水电站",
+        "city": "乐山市",
+        "county": "沙湾区、峨边彝族自治县",
+        "value": 770,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "1971年底首台机组投产，1979年初全部建成；增容改造后总装机77万千瓦。位于乐山市沙湾区与峨边彝族自治县交界的大渡河上。34.18亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 34.18,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "枕头坝一级水电站",
+        "city": null,
+        "county": null,
+        "value": 720,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×18万千瓦，2015年12月全投；径流式电站。来源未写明站址，city/county留空。32.90亿千瓦时为可研多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.9,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "铜街子水电站",
+        "city": "乐山市",
+        "county": "沙湾区",
+        "value": 700,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台机组，1992年首台、1994年全部建成；大渡河干流最末级，龚嘴水库反调节电站。位于乐山市沙湾区境内。32.1亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.1,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "深溪沟水电站",
+        "city": null,
+        "county": null,
+        "value": 660,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×16.5万千瓦，2011年6月全部投产；瀑布沟反调节电站。来源未写明站址，city/county留空。32.4亿千瓦时为设计年发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 32.4,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "桐子林水电站",
+        "city": null,
+        "county": null,
+        "value": 600,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "4台×150MW，2016年3月全部投产；雅砻江水电基地最末一级。来源未写明站址，city/county留空。29.75亿千瓦时为设计多年平均发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "在运",
+        "design_annual_generation": 29.75,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "沙坪二级水电站",
+        "city": null,
+        "county": null,
+        "value": 348,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "6台灯泡贯流式机组，2019年5月全部投产。来源未写明站址，city/county留空。15.68亿千瓦时为设计年发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在运",
+        "design_annual_generation": 15.68,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "吉牛水电站",
+        "city": "甘孜藏族自治州",
+        "county": "丹巴县",
+        "value": 243,
+        "unit": "MW（装机容量）",
+        "year": 2025,
+        "note": "2台×12万千瓦冲击式机组，2013年12月全部投产；位于甘孜州丹巴县革什扎河。11.83亿千瓦时为年设计发电量。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf"
+        ],
+        "category": "水电资源（在运）",
+        "plant_type": "常规水电",
+        "river": "革什扎河",
+        "status": "在运",
+        "design_annual_generation": 11.83,
+        "design_annual_generation_unit": "亿千瓦时",
+        "generation_note": "设计多年平均发电量，非实际"
+      },
+      {
+        "name": "苏洼龙水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "建成投产"
+      },
+      {
+        "name": "叶巴滩水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2240,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "建成投产"
+      },
+      {
+        "name": "巴塘水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 750,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "建成投产"
+      },
+      {
+        "name": "银江水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 390,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "硬梁包水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1116,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "建成投产"
+      },
+      {
+        "name": "巴拉水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 746,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "绰斯甲水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 392,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "固增水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 172,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "剑科水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 246,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "锅浪跷水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 220,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "格拉基水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 120,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "红卫桥水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 111,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "确如多水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 151,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "龙溪口水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 480,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为建成投产项目。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "建成投产"
+      },
+      {
+        "name": "拉哇水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2000,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“加快建设一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "加快建设"
+      },
+      {
+        "name": "孟底沟水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“加快建设一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "加快建设"
+      },
+      {
+        "name": "卡拉水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1020,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“加快建设一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "加快建设"
+      },
+      {
+        "name": "旭龙水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "核准开工"
+      },
+      {
+        "name": "岗托水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "核准开工"
+      },
+      {
+        "name": "波罗水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1000,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "奔子栏水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "金沙江",
+        "status": "核准开工"
+      },
+      {
+        "name": "牙根二级水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 2200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "雅砻江",
+        "status": "核准开工"
+      },
+      {
+        "name": "丹巴水电站",
+        "city": "四川省",
+        "county": null,
+        "value": 1130,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”，非本文件对已投运状态的证明。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "核准开工"
+      },
+      {
+        "name": "两河口混合式抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1350,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”；名称含两河口，但本条不补写未核实河流。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "仁和抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "道孚抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1800,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "叶巴滩混合式抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1500,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "芦山抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1500,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "绵竹抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1000,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "江油抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "大邑抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1800,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "长河坝抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1800,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "得荣抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1500,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "北川禹里抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "屏山抽水蓄能项目",
+        "city": "四川省",
+        "county": null,
+        "value": 1200,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "十四五规划列为“核准开工一批”。 该规划条目未逐项给出市县，city/county留空，避免凭名称推定。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（规划项目）",
+        "plant_type": "抽水蓄能",
+        "river": null,
+        "status": "核准开工"
+      },
+      {
+        "name": "双江口水电站",
+        "city": "阿坝藏族羌族自治州",
+        "county": "马尔康市、金川县",
+        "value": 2000,
+        "unit": "MW（在建装机容量）",
+        "year": 2025,
+        "note": "国能大渡河2025年债券募集说明书：截至2025年9月末为在建项目并载明站址；《四川省“十四五”能源发展规划》将其列入“建成投产”，但2025年9月后是否已投运未核实，故不标为在运。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf",
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（在建）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在建（截至2025年9月末）"
+      },
+      {
+        "name": "金川水电站",
+        "city": "阿坝藏族羌族自治州",
+        "county": "金川县、马尔康市",
+        "value": 860,
+        "unit": "MW（在建装机容量）",
+        "year": 2025,
+        "note": "国能大渡河2025年债券募集说明书：截至2025年9月末为在建项目并载明站址；《四川省“十四五”能源发展规划》将其列入“建成投产”，但2025年9月后是否已投运未核实，故不标为在运。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf",
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（在建）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在建（截至2025年9月末）"
+      },
+      {
+        "name": "枕头坝二级水电站",
+        "city": "乐山市",
+        "county": "金口河区",
+        "value": 300,
+        "unit": "MW（在建装机容量）",
+        "year": 2025,
+        "note": "国能大渡河2025年债券募集说明书：截至2025年9月末为在建项目并载明站址；《四川省“十四五”能源发展规划》将其列入“建成投产”，但2025年9月后是否已投运未核实，故不标为在运。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf",
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（在建）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在建（截至2025年9月末）"
+      },
+      {
+        "name": "沙坪一级水电站",
+        "city": "乐山市",
+        "county": "金口河区",
+        "value": 360,
+        "unit": "MW（在建装机容量）",
+        "year": 2025,
+        "note": "国能大渡河2025年债券募集说明书：截至2025年9月末为在建项目并载明站址；《四川省“十四五”能源发展规划》将其列入“建成投产”，但2025年9月后是否已投运未核实，故不标为在运。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_57LF.pdf",
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "水电资源（在建）",
+        "plant_type": "常规水电",
+        "river": "大渡河",
+        "status": "在建（截至2025年9月末）"
+      }
+    ],
+    "coal_plant": [],
+    "gas_plant": [
+      {
+        "name": "华电白马燃气项目",
+        "city": "内江市",
+        "county": null,
+        "value": 950,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "川投资阳气电项目",
+        "city": "资阳市",
+        "county": null,
+        "value": 1400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "华能彭州气电项目",
+        "city": "成都市",
+        "county": null,
+        "value": 800,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "川能投广元气电项目",
+        "city": "广元市",
+        "county": null,
+        "value": 1400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "川投泸州气电项目",
+        "city": "泸州市",
+        "county": null,
+        "value": 1400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "川能投德阳气电项目",
+        "city": "德阳市",
+        "county": null,
+        "value": 1400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      },
+      {
+        "name": "川投达州二期气电项目",
+        "city": "达州市",
+        "county": null,
+        "value": 1400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成投产”气电项目清单；本表不另行推定具体厂址或现时投产状态。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "气电"
+      }
+    ],
+    "coal_mine": [
+      {
+        "name": "四川省煤炭资源（全省保有资源量）",
+        "city": "四川省",
+        "county": null,
+        "value": 117.42,
+        "unit": "亿吨",
+        "year": 2024,
+        "note": "统计年鉴的全省煤炭保有资源量，不是单一煤矿；逐矿产能/产量未找到可打开的统一官方数据，故不假设矿山位置。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "煤炭"
+      },
+      {
+        "name": "四川省原煤产量",
+        "city": "四川省",
+        "county": null,
+        "value": 1881.8,
+        "unit": "万吨",
+        "year": 2025,
+        "note": "统计公报的全省原煤产量，不是单一煤矿；用于省级煤炭资源图标。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "矿产产出（省级聚合）",
+        "commodity": "原煤"
+      }
+    ],
+    "gas_field": [
+      {
+        "name": "四川省天然气产量",
+        "city": "四川省",
+        "county": null,
+        "value": 728.8,
+        "unit": "亿立方米",
+        "year": 2025,
+        "note": "统计公报的全省天然气产量，不是威远—长宁等单一气田；逐气田公开年产量未在可打开来源中核实。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "油气产出（省级聚合）",
+        "commodity": "天然气"
+      }
+    ],
+    "iron_mine": [
+      {
+        "name": "四川省铁矿资源（全省保有资源量）",
+        "city": "四川省",
+        "county": null,
+        "value": 118.22,
+        "unit": "亿吨",
+        "year": 2024,
+        "note": "统计年鉴的全省铁矿保有资源量；不等同于攀枝花、西昌任一单矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "铁矿"
+      },
+      {
+        "name": "四川省铁矿石原矿产量",
+        "city": "四川省",
+        "county": null,
+        "value": 8506.4,
+        "unit": "万吨",
+        "year": 2025,
+        "note": "统计公报的全省铁矿石原矿产量；不等同于单一矿山产量。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml"
+        ],
+        "category": "矿产产出（省级聚合）",
+        "commodity": "铁矿石原矿"
+      },
+      {
+        "name": "四川省钒资源（V2O5）",
+        "city": "四川省",
+        "county": null,
+        "value": 2307.69,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省钒（V2O5）保有资源量；可作为钒钛磁铁矿带的省级资源图标，非单矿。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "钒（V2O5）"
+      },
+      {
+        "name": "四川省钛资源（TiO2）",
+        "city": "四川省",
+        "county": null,
+        "value": 90511.31,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省钛（TiO2）保有资源量；非单一矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "钛（TiO2）"
+      },
+      {
+        "name": "四川省铜资源",
+        "city": "四川省",
+        "county": null,
+        "value": 291.62,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省铜保有资源量；非单一矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "铜"
+      },
+      {
+        "name": "四川省金资源",
+        "city": "四川省",
+        "county": null,
+        "value": 526.78,
+        "unit": "吨",
+        "year": 2024,
+        "note": "统计年鉴的全省金保有资源量；非单一矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "金"
+      }
+    ],
+    "lithium_mine": [
+      {
+        "name": "四川省锂资源（Li2O）",
+        "city": "四川省",
+        "county": null,
+        "value": 473.11,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省Li2O保有资源量；不是甲基卡、李家沟等单一锂矿的产量或储量。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "锂（Li2O）"
+      }
+    ],
+    "phosphate_mine": [
+      {
+        "name": "四川省磷矿石资源",
+        "city": "四川省",
+        "county": null,
+        "value": 404335.98,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省磷矿石保有资源量；未把该省级数值归属到马边、雷波等单一矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "磷矿石"
+      }
+    ],
+    "salt_mine": [
+      {
+        "name": "四川省岩盐资源",
+        "city": "四川省",
+        "county": null,
+        "value": 1437599.59,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省岩盐保有资源量；不是自贡或南充单一区县盐矿。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/07-07.jpg"
+        ],
+        "category": "矿产资源（省级聚合）",
+        "commodity": "岩盐"
+      },
+      {
+        "name": "四川省原盐产量",
+        "city": "四川省",
+        "county": null,
+        "value": 431.9,
+        "unit": "万吨",
+        "year": 2024,
+        "note": "统计年鉴的全省规模以上工业原盐产量；不等同于单一井矿盐矿山。",
+        "_sources": [
+          "https://tjj.sc.gov.cn/scstjj/tjnjnew/2025/zk/html/14-20.jpg"
+        ],
+        "category": "矿产产出（省级聚合）",
+        "commodity": "原盐"
+      }
+    ],
+    "solar": [
+      {
+        "name": "柯拉光伏电站",
+        "city": null,
+        "county": null,
+        "value": 992.0,
+        "unit": "MW（已投产装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：柯拉光伏电站装机99.20万千瓦，已投产。来源未直接写明电站所在县，city/county留空，不以子公司注册地推定。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "光伏（在运，集中式）"
+      },
+      {
+        "name": "冕宁大田光伏电站",
+        "city": null,
+        "county": null,
+        "value": 10.0,
+        "unit": "MW（已投产装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：冕宁大田光伏电站装机1.00万千瓦，已投产。来源未直接写明电站所在县，city/county留空，不以站名推定。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "光伏（在运，集中式）"
+      },
+      {
+        "name": "会理黎州光伏水电站",
+        "city": null,
+        "county": null,
+        "value": 20.0,
+        "unit": "MW（已投产装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：会理黎州光伏水电站装机2.00万千瓦，已投产。来源未直接写明电站所在县，city/county留空，不以站名推定。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "光伏（在运，集中式）"
+      },
+      {
+        "name": "四川广安爱众已投运分布式光伏",
+        "city": "广安市",
+        "county": null,
+        "value": 244.21,
+        "unit": "MW（已投运装机）",
+        "year": 2025,
+        "note": "年报披露137个已投运分布式光伏项目合计装机244.21MW。",
+        "_sources": [
+          "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-28/600979_20260428_LACM.pdf"
+        ],
+        "category": "分布式光伏项目群"
+      },
+      {
+        "name": "攀华50.26MW分布式光伏项目",
+        "city": "攀枝花市",
+        "county": null,
+        "value": 50.26,
+        "unit": "MW（全容量并网）",
+        "year": 2025,
+        "note": "广安爱众年报披露的“攀华50.26MW分布式光伏项目”全容量并网；年报摘录未给出更细县级位置。",
+        "_sources": [
+          "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-28/600979_20260428_LACM.pdf"
+        ],
+        "category": "分布式光伏"
+      },
+      {
+        "name": "四川省光伏发电装机目标",
+        "city": "四川省",
+        "county": null,
+        "value": 22000,
+        "unit": "MW（规划目标）",
+        "year": 2025,
+        "note": "“十四五”能源发展规划提出到2025年全省光伏发电装机达2200万千瓦以上；是省级目标，非单座电站。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "光伏资源（省级规划目标）"
+      },
+      {
+        "name": "四川省2020年光伏发电装机基数",
+        "city": "四川省",
+        "county": null,
+        "value": 1960,
+        "unit": "MW（装机基数）",
+        "year": 2020,
+        "note": "“十四五”规划的2020年基数：光伏196万千瓦；为与2025年目标对照的省级基数。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "光伏资源（省级基数）"
+      }
+    ],
+    "wind": [
+      {
+        "name": "西昌牦牛山风电项目",
+        "city": "凉山彝族自治州",
+        "county": "西昌市",
+        "value": 590,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成”风电项目清单；数值为规划文本发布的装机规模。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "风电"
+      },
+      {
+        "name": "会东淌塘风电项目",
+        "city": "凉山彝族自治州",
+        "county": "会东县",
+        "value": 250,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成”风电项目清单；数值为规划文本发布的装机规模。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "风电"
+      },
+      {
+        "name": "宁南果木风电项目",
+        "city": "凉山彝族自治州",
+        "county": "宁南县",
+        "value": 210,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成”风电项目清单；数值为规划文本发布的装机规模。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "风电"
+      },
+      {
+        "name": "广元昭化白果风电项目",
+        "city": "广元市",
+        "county": "昭化区",
+        "value": 400,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成”风电项目清单；数值为规划文本发布的装机规模。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "风电"
+      },
+      {
+        "name": "剑阁风电项目",
+        "city": "广元市",
+        "county": "剑阁县",
+        "value": 100,
+        "unit": "MW（规划装机容量）",
+        "year": 2025,
+        "note": "《四川省“十四五”能源发展规划》“建成”风电项目清单；数值为规划文本发布的装机规模。",
+        "_sources": [
+          "https://www.sc.gov.cn/10462/10464/13848/2025/8/27/8c47d33d68af4b8eb7a4f2ac3fe706b/files/fbc4237fcd074f98a64c9233f3ba7565.pdf"
+        ],
+        "category": "风电"
+      },
+      {
+        "name": "腊巴山风电场",
+        "city": null,
+        "county": null,
+        "value": 258.0,
+        "unit": "MW（控股装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：腊巴山风电场控股装机25.80万千瓦（权益19.20万千瓦），已投产。来源未直接写明场址，city/county留空。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "风电（在运）"
+      },
+      {
+        "name": "铁达风电场",
+        "city": null,
+        "county": null,
+        "value": 207.5,
+        "unit": "MW（控股装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：铁达风电场装机20.75万千瓦，已投产。来源未直接写明场址，city/county留空。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "风电（在运）"
+      },
+      {
+        "name": "德昌风电场",
+        "city": null,
+        "county": null,
+        "value": 195.0,
+        "unit": "MW（控股装机）",
+        "year": 2025,
+        "note": "雅砻江水电2026年债券募集说明书：德昌风电场装机19.50万千瓦，已投产。来源未直接写明场址，city/county留空，不以站名推定。",
+        "_sources": [
+          "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-21/245081_20260421_TJFW.pdf"
+        ],
+        "category": "风电（在运）"
+      }
+    ],
+    "nuclear": []
+  },
+  "rules": {
+    "scenic": "选择规则：优先收录四川省5A级景区／世界遗产组成地中有当地2025年统计公报“年接待游客”的单一景区；不足时补充同样由统计公报发布的市（州）A级景区聚合，并在note标明不是单一景区。value一律为来源公布的全年游客接待量，不用搜索摘要或估算值。",
+    "heritage": "选择规则：收录有可引用年客流的代表性博物馆或遗产景区，以及四川省统计公报公布的全国重点文保、世界遗产、国家级／省级非遗和博物馆的年末数量。value为人次或列名／机构数量，单位随来源保留。",
+    "universities": "选择规则：逐校优先用学校公开的科研总经费；同时收录教育部、省统计年鉴发布的省级或市（州）普通高等学校R&D经费内部支出。市（州）条目绝不表述为单校排名。电子科技大学一项仅有官方学生规模，作为知识地标补充，明确不得用于R&D经费排序。",
+    "hydro": "选择规则（两层）：①在运站——收录雅砻江水电、国能大渡河、三峡集团债券募集说明书及三峡集团项目页明确给出装机容量（MW）的四川省水电站，装机取来源公布值，位置仅在来源直接写明站址时填写；②规划项目——收录《四川省“十四五”能源发展规划》中明确列名并给出装机规模、但尚不能确认投运的常规水电与抽水蓄能项目，保留“建成投产／加快建设／核准开工”状态。value一律为装机MW；发电量单列为设计值或实际值并注明口径。",
+    "engineering": "选择规则：民用机场采用民航局2025年全国运输机场吞吐量表中四川机场的旅客吞吐量；另以官方统计公报／年鉴的省级高速和民航统计补充。桥梁、隧道因未取得可打开的长度来源，不纳入。",
+    "ports": "选择规则：采用交通运输部2025年1—12月港口吞吐量表。分港仅收录表中单列的泸州、宜宾；其余港口没有同表的分港数值，不用二手口径补齐。",
+    "resources": "选择规则：电力项目用公开规划或年报中的MW；矿产优先单矿，但可打开来源未提供统一逐矿山产量时，只保留全省保有资源量或全省产量，并以“省级聚合”明示。煤电逐厂MW未能从已打开来源可靠提取，因此coal_plant为空。光伏、风电分“在运”（债券募集说明书）与“规划”（十四五规划）两类，不混算。"
+  }
+}

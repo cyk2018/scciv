@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.zip
+data/raw/
+data/interim/
+data/cache/
+.DS_Store
+reference/
+work/
+tools/
+work_*.log
