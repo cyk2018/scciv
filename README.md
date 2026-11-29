@@ -1,5 +1,9 @@
 # 四川文明 · scciv
 
+> **全国版已发布**：<https://cyk2018.github.io/cciv/>（仓库 <https://github.com/cyk2018/cciv>）。
+> 全国版覆盖 34 个省级行政区、2 874 个县级单位与 9 048 个陆地六边形，数据为第七次全国人口普查口径。
+> 本页（四川版）是它的前一版，保留作为早期口径的对照，数据以全国版为准。
+
 在线演示：<https://cyk2018.github.io/scciv/>  
 GitHub 仓库：<https://github.com/cyk2018/scciv>  
 版本下载：<https://github.com/cyk2018/scciv/releases>
