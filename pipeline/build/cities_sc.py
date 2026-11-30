@@ -15,7 +15,7 @@ from . import sc_common
 from .sc_geo import county_cells, grid, land_cell_for, projection, world
 
 REQUIRES = ["_world", "datav_boundaries", "osm_features"]
-PRODUCES = ["cities.json", "cities-detail.json"]
+PRODUCES = ["cities.json", "cities-detail.json", "jobs.json"]
 
 YEAR = 2023
 # The provincial government sits in 青羊区 (510105); marking every Chengdu county as "capital" would put the
@@ -199,8 +199,17 @@ def build() -> None:
     for c in cities:
         detail[c["id"]] = {k: c.pop(k) for k in DETAIL_FIELDS if k in c}
 
-    write_web("cities.json", cities)
+    # The employment table (where residents work) is its own file: only the detail screens read it.
+    # The app fetches it after the first frame, so the map's own data stays small.  The industry order
+    # travels with the numbers, so the file says which column is which industry.
+    job_rows = {}
+    for c in cities:
+        jobs = c.get("jobs") or {}
+        job_rows[c["id"]] = [int(jobs.get(k) or 0) for k in sc_common.INDUSTRIES]
+
+    write_web("cities.json", [{k: v for k, v in c.items() if k != "jobs"} for c in cities])
     write_web("cities-detail.json", detail)
+    write_web("jobs.json", {"industries": list(sc_common.INDUSTRIES), "jobs": job_rows})
     save_interim("_cities", {"cities": cities, "year": YEAR})
 
 
