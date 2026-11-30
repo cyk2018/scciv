@@ -154,6 +154,17 @@ web/
 数据流始终是 **source → interim → builder → web/data**。来源模块不认识六边形，
 构建器负责空间归属；`catalog` 最后根据下载清单生成年鉴的数据来源页。
 
+首屏的 JavaScript 只有一个请求：`pipeline/build/webbundle.py` 把 `main.js`
+的静态 import 图（三十四个模块）打成一个 `web/js/bundle.js`，页面用
+`<link rel="modulepreload">` 预载它，于是浏览器不再一个模块一个模块地等。
+这个变换很小：每个文件变成一个函数，import 变成运行时调用，export 变成对
+exports 对象的赋值；遇到不认得的写法会让构建失败，不会悄悄产出一个半转换
+的 bundle。`pipeline check` 会比对 bundle 里的源码指纹，源码改了没重打包就
+会报 WARN。`web/data/` 里只有一部分文件进首屏：城市视图自己的字段另放在
+`cities-detail.json`，打开一个城市时才取；每个透镜的数值在
+`data/lenses/<id>.json`，点到那个透镜才取；`sources.json`（年鉴与顾问团才读）
+在首帧之后的后台取，而且以低优先级下载，不跟用户正在看的东西抢带宽。
+
 ## 许可
 
 代码采用 MIT 许可，见 `LICENSE`。数据保留各发布者的许可与署名要求；转载或再
