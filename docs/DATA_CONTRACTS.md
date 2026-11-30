@@ -86,18 +86,28 @@ y 轴**向下**（见 `pipeline/core/geo.py`）。按格子的数组长度是 `g
   "median_income": 68000, "median_rent": null, "home_value": null, "unemployment": 0.0578,
   "rent_burden": null,
   "gdp": 2.1e12, "gdp_year": 2024,          // 元；年份逐县标注（四川各县 GDP 年份不统一）
-  "gdp_by_industry": {"manufacturing": 1.2e11, "...": null},
   "gdp_undisclosed": null,
-  "gdp_estimated": ["agriculture", "manufacturing", "construction", "mining"],  // 行业口径为推算值
   "growth": 0.0174, "growth_years": [2020, 2024],
   "counties": ["510107"],
   "footprint": [3721, 3722, 3845, "..."],   // 该县市区在地图上的格子
-  "pop_series": {"2020": 1000000, "2024": 1201234},
   "urban_rate": 0.87,
-  "tourism_revenue_yi": 123.4,
-  "ranks": {"population": 12, "gdp": 20, "gdp_per_capita": 1, "growth": 301,
-            "food": 1, "production": 1, "gold": 1, "science": 1, "culture": 1},
-  "peers": ["510116", "510116", "..."]      // 与本县人口最接近的 5 个县市区
+  "tourism_revenue_yi": 123.4
+}
+```
+
+五个只给「城市视图」用的字段另放在 **`cities-detail.json`** 里，地图首屏用不到它们，
+打开一个城市时才取（`app.loadCityDetail()` 把它们并回城市记录）：
+
+```jsonc
+{
+  "510107": {
+    "gdp_by_industry": {"manufacturing": 1.2e11, "...": null},
+    "gdp_estimated": ["agriculture", "manufacturing", "construction", "mining"],  // 行业口径为推算值
+    "pop_series": {"2020": 1000000, "2024": 1201234},
+    "ranks": {"population": 12, "gdp": 20, "gdp_per_capita": 1, "growth": 301,
+              "food": 1, "production": 1, "gold": 1, "science": 1, "culture": 1},
+    "peers": ["510116", "510116", "..."]      // 与本县人口最接近的 5 个县市区
+  }
 }
 ```
 
@@ -170,13 +180,15 @@ y 轴**向下**（见 `pipeline/core/geo.py`）。按格子的数组长度是 `g
   "lenses": [{
     "id": "gdp_per_capita", "group": "prosperity", "name": "人均 GDP",
     "unit": "元/人", "format": "usd", "scale": "log", "ramp": ["#...", "#..."],
-    "domain": [0.0, 200000.0], "values": [null, 12345.0, "..."],  // 每格一个值，长度 = 格子数
+    "domain": [0.0, 200000.0],
     "source": "sc_yearbook", "description": "..."
   }]
 }
 ```
 
-`values` 的长度等于 `grid.cols * grid.rows`；`null` 表示该格没有该指标。`domain` 是色标的
+每个透镜的 `values`（每格一个值，长度 = `grid.cols * grid.rows`）另放在
+**`lenses/<id>.json`** 里：地图打开时是地形，不需要任何数值，点了哪个透镜才去取那一个文件。
+`null` 表示该格没有该指标。`domain` 是色标的
 取值区间，`scale` 为 `linear` 或 `log`。每个透镜的 `source` 必须是 `sources.json` 里存在的 id。
 
 | 组 | 透镜 |
@@ -397,6 +409,14 @@ files: [{file, url, retrieved, sha256, bytes}]}`。`files` 只列出最近一次
   `showResources`。
 * 扩展位于 `web/js/ext/<name>/index.js`，导出 `install(app)`；`ext/index.js` 加载 `cityView`、
   `advisors` 等扩展。
+
+### 首屏加载顺序
+
+浏览器打开页面时并行取两样东西：`index.html` 里 `<link rel="modulepreload">` 列出的全部模块，
+以及页头内联脚本发起的关键数据（`world` / `cities` / `nation` / `states` / `lenses` /
+`resources`）。首帧画出来之后再在后台取：`sources.json`（年鉴与顾问团才读）、
+`cities-detail.json`（城市视图才读）、`infrastructure` / `military` / `wonders` / `trade`
+（图层开关才读）。透镜的数值在点到那个透镜时才取 `lenses/<id>.json`。
 
 ## 留白规则（什么时候是 `null`）
 

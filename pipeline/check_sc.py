@@ -15,7 +15,7 @@ from .build import BUILDERS
 from .core.paths import WEB_DATA
 
 REQUIRED = (
-    "world.json", "cities.json", "states.json", "nation.json", "lenses.json",
+    "world.json", "cities.json", "cities-detail.json", "states.json", "nation.json", "lenses.json",
     "sources.json", "counties.json", "citizens.json", "districts.json",
     "disasters.json", "infrastructure.json", "military.json", "trade.json",
     "wonders.json", "resources.json",
@@ -29,6 +29,8 @@ FIGURES = {"age": 10, "education": 10, "workforce": 12}
 MAX_GROWTH = 0.25  # the pipeline nulls |growth| above this (see pipeline/build/cities_sc.py)
 CITY_RANK_KEYS = ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")
 STATE_RANK_KEYS = ("food", "production", "gold", "science", "culture")
+# The fields of a city record that only the City View reads; they live in cities-detail.json.
+CITY_DETAIL_FIELDS = ("ranks", "peers", "pop_series", "gdp_by_industry", "gdp_estimated")
 
 
 class Report:
@@ -223,7 +225,8 @@ def check_states(report: Report, states: object, world_context: dict[str, object
     check_ranks(report, states, "states.json", STATE_RANK_KEYS, state_value)
 
 
-def check_cities(report: Report, cities: object, world_context: dict[str, object] | None) -> None:
+def check_cities(report: Report, cities: object, world_context: dict[str, object] | None,
+                 detail: object | None = None) -> None:
     if not world_context:
         return
     codes = {str(item["geoid"]) for item in world_context["counties"]}
@@ -232,11 +235,11 @@ def check_cities(report: Report, cities: object, world_context: dict[str, object
         return
     cell_count = world_context["cells"]
     bad_cells = [row.get("id") for row in cities if not isinstance(row, dict) or not isinstance(row.get("cell"), int) or not 0 <= row["cell"] < cell_count]
+    # The City View's own fields are a separate file; the checks below read the full record, so the
+    # detail is merged back in here.
+    full = [dict(row, **(detail or {}).get(str(row.get("id")), {})) for row in cities if isinstance(row, dict)]
     bad_growth = []
-    for row in cities:
-        if not isinstance(row, dict):
-            bad_growth.append(None)
-            continue
+    for row in full:
         rate = series_rate(row.get("pop_series"))
         want = None if rate is None else (round(rate, 4) if abs(rate) <= MAX_GROWTH else None)
         got = row.get("growth")
@@ -247,7 +250,18 @@ def check_cities(report: Report, cities: object, world_context: dict[str, object
     report.expect(not bad_cells, "cities.json: every county-level city points at a valid hex")
     report.expect(not bad_growth, "cities.json: every city publishes the 2020–2024 growth rate its series implies")
     report.expect(capitals == ["510105"], "cities.json: only 青羊区 carries the provincial-capital marker")
-    check_ranks(report, cities, "cities.json", CITY_RANK_KEYS, city_value)
+    check_ranks(report, full, "cities.json", CITY_RANK_KEYS, city_value)
+    # The map's city list must not carry the City View's own fields any more.
+    carried = sorted({f for row in cities if isinstance(row, dict) for f in CITY_DETAIL_FIELDS if f in row})
+    report.expect(not carried, "cities.json: carries none of the City View's own fields")
+    if not isinstance(detail, dict):
+        report.fail("cities-detail.json: expected an object")
+        return
+    ids = {str(row.get("id")) for row in cities if isinstance(row, dict)}
+    report.expect(set(detail) == ids, "cities-detail.json: one entry per county-level city")
+    bad = [cid for cid, row in detail.items()
+           if not isinstance(row, dict) or not all(f in row for f in CITY_DETAIL_FIELDS)]
+    report.expect(not bad, "cities-detail.json: every entry has the City View's fields")
 
 
 def check_counties(report: Report, counties: object, world_context: dict[str, object] | None) -> None:
@@ -284,7 +298,8 @@ def check_nation(report: Report, nation: object) -> None:
                   "nation.json: has a valid province urbanisation rate")
 
 
-def check_lenses(report: Report, lenses: object, source_ids: set[str], world_context: dict[str, object] | None) -> None:
+def check_lenses(report: Report, lenses: object, source_ids: set[str], world_context: dict[str, object] | None,
+                 data_dir: Path | None = None) -> None:
     if not isinstance(lenses, dict) or not world_context:
         report.fail("lenses.json: expected an object")
         return
@@ -299,13 +314,32 @@ def check_lenses(report: Report, lenses: object, source_ids: set[str], world_con
             bad.append("non-object")
             continue
         domain = lens.get("domain")
-        values = lens.get("values")
         valid_domain = isinstance(domain, list) and len(domain) == 2 and all(is_number(value) for value in domain) and domain[0] < domain[1]
-        valid_values = isinstance(values, list) and len(values) == world_context["cells"] and all(value is None or is_number(value) for value in values)
         valid_style = lens.get("format") in LENS_FORMATS and lens.get("scale") in LENS_SCALES and isinstance(lens.get("ramp"), list) and len(lens["ramp"]) >= 2
-        if not valid_domain or not valid_values or not valid_style or lens.get("source") not in source_ids:
+        if not valid_domain or not valid_style or lens.get("source") not in source_ids:
             bad.append(str(lens.get("id")))
     report.expect(not bad, "lenses.json: domains, values, styles, and source IDs are valid")
+    # The values live one file per lens; each must hold one number per hex.
+    if data_dir is None:
+        return
+    missing, malformed = [], []
+    for lens in entries:
+        if not isinstance(lens, dict):
+            continue
+        path = data_dir / "lenses" / ("%s.json" % lens.get("id"))
+        if not path.exists():
+            missing.append(str(lens.get("id")))
+            continue
+        try:
+            values = json.loads(path.read_text(encoding="utf-8")).get("values")
+        except ValueError:
+            malformed.append(str(lens.get("id")))
+            continue
+        if not isinstance(values, list) or len(values) != world_context["cells"] \
+                or not all(value is None or is_number(value) for value in values):
+            malformed.append(str(lens.get("id")))
+    report.expect(not missing, "lenses/*.json: every lens has its own values file")
+    report.expect(not malformed, "lenses/*.json: every values file holds one number per hex")
 
 
 def check_citizens(report: Report, citizens: object, city_codes: set[str]) -> None:
@@ -424,12 +458,12 @@ def main() -> int:
     states = docs.get("states.json")
     cities = docs.get("cities.json")
     check_states(report, states, world_context)
-    check_cities(report, cities, world_context)
+    check_cities(report, cities, world_context, docs.get("cities-detail.json"))
     check_counties(report, docs.get("counties.json"), world_context)
     check_nation(report, docs.get("nation.json"))
     source_ids = {item.get("id") for item in docs.get("sources.json", []) if isinstance(item, dict) and item.get("id")}
     report.expect(len(source_ids) == 13, "sources.json: 13 unique source entries")
-    check_lenses(report, docs.get("lenses.json"), source_ids, world_context)
+    check_lenses(report, docs.get("lenses.json"), source_ids, world_context, WEB_DATA)
     city_codes = {str(row.get("id")) for row in cities if isinstance(row, dict)} if isinstance(cities, list) else set()
     check_citizens(report, docs.get("citizens.json"), city_codes)
     check_features(report, docs, source_ids)

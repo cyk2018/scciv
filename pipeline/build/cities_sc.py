@@ -15,7 +15,7 @@ from . import sc_common
 from .sc_geo import county_cells, grid, land_cell_for, projection, world
 
 REQUIRES = ["_world", "datav_boundaries", "osm_features"]
-PRODUCES = ["cities.json"]
+PRODUCES = ["cities.json", "cities-detail.json"]
 
 YEAR = 2023
 # The provincial government sits in 青羊区 (510105); marking every Chengdu county as "capital" would put the
@@ -26,6 +26,12 @@ CAPITAL_CODE = "510105"
 MAX_GROWTH = 0.25
 # Every ranked value in the city view: 1 = highest (for growth: 1 = fastest).
 RANK_KEYS = ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")
+
+# Five fields of a city record that only the City View screen reads (its rank in the provincial
+# tables, the five counties with the closest population, the population series and the industry
+# split of its GDP).  They are a third of cities.json, and the map's first paint does not need
+# them, so they live in their own file and are fetched when a city is opened.
+DETAIL_FIELDS = ("ranks", "peers", "pop_series", "gdp_by_industry", "gdp_estimated")
 
 
 def _research_counties():
@@ -188,7 +194,13 @@ def build() -> None:
         scored = sorted(((abs(math.log(p / max(q, 1))), cid) for q, cid in pops if cid != c["id"]))
         c["peers"] = [cid for _, cid in scored[:5]]
 
+    # The City View's fields move out of the map's city list.
+    detail = {}
+    for c in cities:
+        detail[c["id"]] = {k: c.pop(k) for k in DETAIL_FIELDS if k in c}
+
     write_web("cities.json", cities)
+    write_web("cities-detail.json", detail)
     save_interim("_cities", {"cities": cities, "year": YEAR})
 
 

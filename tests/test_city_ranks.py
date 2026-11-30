@@ -7,6 +7,7 @@ from pipeline.build.cities_sc import MAX_GROWTH, _growth
 
 ROOT = Path(__file__).resolve().parents[1]
 CITIES = ROOT / "web" / "data" / "cities.json"
+DETAIL = ROOT / "web" / "data" / "cities-detail.json"
 RANK_KEYS = ("population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture")
 
 
@@ -17,6 +18,11 @@ class CityRankTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cities = json.loads(CITIES.read_text(encoding="utf-8"))
+        # The City View's own fields (ranks, peers, the population series, the industry GDP split)
+        # live in their own file; the app merges them into the city records when a city is opened.
+        detail = json.loads(DETAIL.read_text(encoding="utf-8"))
+        for city in cls.cities:
+            city.update(detail.get(city["id"], {}))
         cls.by_id = {c["id"]: c for c in cls.cities}
 
     @staticmethod
