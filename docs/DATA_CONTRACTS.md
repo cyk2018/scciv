@@ -82,7 +82,6 @@ y 轴**向下**（见 `pipeline/core/geo.py`）。按格子的数组长度是 `g
   "cell": 456,                    // 所在陆地格子的下标
   "population": 1201234, "employed": 456789,
   "yields": {"food": 15523, "production": 105925, "gold": 2.1e12, "science": 14708, "culture": 2524},
-  "jobs": {"agriculture": 123, "...": null},
   "median_income": 68000, "median_rent": null, "home_value": null, "unemployment": 0.0578,
   "rent_burden": null,
   "gdp": 2.1e12, "gdp_year": 2024,          // 元；年份逐县标注（四川各县 GDP 年份不统一）
@@ -94,6 +93,22 @@ y 轴**向下**（见 `pipeline/core/geo.py`）。按格子的数组长度是 `g
   "tourism_revenue_yi": 123.4
 }
 ```
+
+每个县的**就业行业表**另放在 **`jobs.json`** 里：这张表只被城市面板、城市视图与顾问团读，
+地图首屏用不到，因此不塞进 `cities.json`（它会让首屏数据几乎翻倍）。首帧画出来之后，
+应用以低优先级取回 `jobs.json`，把每个县的那一行写回城市记录上的 `jobs` 字段，
+所以读 `city.jobs` 的地方照常工作（取不到就当没有，不影响面板打开）：
+
+```jsonc
+{
+  "industries": ["agriculture", "mining", "construction", "manufacturing", "..."],  // 行业顺序
+  "jobs": {"510107": [19582, 9058, 51331, 241560, "..."]}                          // 每个县一行，顺序同上
+}
+```
+
+行的下标与 `industries` 一一对应：第 i 个数字是第 i 个行业的就业人数。某行业没有数据时
+写 `0`（表本身就是「有多少人」，不是「知不知道」）。`states.json` 与 `nation.json` 里的
+`jobs` 是对象形式，留在原处不动。
 
 五个只给「城市视图」用的字段另放在 **`cities-detail.json`** 里，地图首屏用不到它们，
 打开一个城市时才取（`app.loadCityDetail()` 把它们并回城市记录）：
@@ -415,7 +430,8 @@ files: [{file, url, retrieved, sha256, bytes}]}`。`files` 只列出最近一次
 浏览器打开页面时并行取两样东西：`index.html` 里 `<link rel="modulepreload">` 列出的全部模块，
 以及页头内联脚本发起的关键数据（`world` / `cities` / `nation` / `states` / `lenses` /
 `resources`）。首帧画出来之后再在后台取：`sources.json`（年鉴与顾问团才读）、
-`cities-detail.json`（城市视图才读）、`infrastructure` / `military` / `wonders` / `trade`
+`jobs.json`（就业行业表，低优先级取回）、`cities-detail.json`（城市视图才读）、
+`infrastructure` / `military` / `wonders` / `trade`
 （图层开关才读）。透镜的数值在点到那个透镜时才取 `lenses/<id>.json`。
 
 ## 留白规则（什么时候是 `null`）
